@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
 };
 
-const tel = (phone: string) => `+${phone.replace(/D/g, "")}`;
+const tel = (phone: string) => `+${phone.replace(/\D/g, "")}`;
 const postal = (b: (typeof BRANCHES)[number]) => ({
   "@type": "PostalAddress",
   streetAddress: b.street,
