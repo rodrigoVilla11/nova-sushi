@@ -12,14 +12,14 @@ One constraint shaped the whole design: nobody at the business is going to opera
 
 ## Features
 
-- Home page (`/`): hero with one product photo and the main order button, the two signature products, the live menu, a locations block with per-branch hours, menu and phone links and a Google Maps embed, the brand timeline and a franchise call-to-action.
-- Branch-aware ordering. Every "order" button opens a branch picker and deep-links to that branch's online menu or WhatsApp number (with a prefilled message). A floating button keeps this reachable from anywhere on the page.
+- Home page (`/`): hero with one product photo and the main order button, the two signature products, the live menu, a locations block with one card per branch (map, hours, WhatsApp, menu and directions), the brand timeline and a franchise call-to-action.
+- Branch-aware ordering. Every "order" button opens a branch picker and deep-links to that branch's online menu or WhatsApp number (with a prefilled message). A top bar on larger screens and a bottom bar on phones keep this reachable from anywhere on the page.
 - Live menu: each branch's menu is read from Gourmetify on the server and refreshed every 10 minutes. Branch selector, category tabs in the menu's own order, debounced search, list prices, an out-of-stock mark and a detail modal that links to that branch's online menu and WhatsApp.
-- On phones, a bottom bar with "Pedir online" and "WhatsApp" appears after the hero; on larger screens, a WhatsApp button in the corner.
+- On phones, a bottom bar with "Pedir online" and "WhatsApp" appears after the hero; on larger screens, a top bar with the sections, WhatsApp and "Pedir online".
 - Franchise page (`/franquicias`): concept, differentiators, operating metrics, two store formats, investment breakdown (what is and isn't included), a five-step process, a trust block and the application form.
 - Application form without a server: client-side validation, a structured message built from the fields, delivery via WhatsApp or email, and a visible fallback link if the browser blocks the popup.
-- Search-engine and share metadata: `Restaurant` JSON-LD with every branch and opening hours, `FAQPage` and `BreadcrumbList` on the franchise page, Open Graph and Twitter cards, canonical URLs, `robots.txt` and `sitemap.xml`.
-- Reduced-motion and keyboard support: timeline videos don't autoplay and the pickers and dish modal don't animate under `prefers-reduced-motion`; nothing on the hero starts hidden; the dish modal traps focus and closes on Escape; tabs, navigation dots and the branch picker carry ARIA state.
+- Search-engine and share metadata: `Restaurant` JSON-LD with every branch and opening hours, `BreadcrumbList` on the franchise page, Open Graph and Twitter cards with a 1200×630 image, app icons, a branded 404 page, basic security headers, canonical URLs, `robots.txt` and `sitemap.xml`.
+- Reduced-motion and keyboard support: timeline videos don't autoplay and the pickers and dish modal don't animate under `prefers-reduced-motion`; nothing on the hero starts hidden; the dish modal traps focus and closes on Escape; tabs and the branch picker carry ARIA state.
 
 ## Architecture
 
@@ -30,9 +30,9 @@ src/
   app/
     layout.tsx            root metadata, Restaurant JSON-LD, footer
     page.tsx              home: Hero, Featured, MenuShowcase, Location, Story, HomeFranchiseCTA
-    franquicias/page.tsx  franchise page: metadata, FAQPage + Breadcrumb JSON-LD, 9 sections
+    franquicias/page.tsx  franchise page: metadata, Breadcrumb JSON-LD, 9 sections
     robots.ts, sitemap.ts
-  components/             home sections and shared widgets (BranchPicker, DotsNav, StickyCTA, ...)
+  components/             home sections and shared widgets (BranchPicker, SiteHeader, StickyCTA, ...)
   components/franchise/   one component per section of /franquicias
   data/
     franchise-data.ts     metrics, formats, investment, process steps, form options
@@ -96,11 +96,11 @@ flowchart LR
 
 ### 3. Structured data generated from the same arrays that render the UI
 
-**Problem.** A local business with three branches needs search engines to understand every location, their hours and the franchise FAQ, and that data must not drift from what the page shows.
+**Problem.** A local business with three branches needs search engines to understand every location, and their hours, and that data must not drift from what the page shows.
 
-**Solution.** `layout.tsx` emits a `Restaurant` JSON-LD node with `hasBranch` containing one `Restaurant` per branch, each with its own `PostalAddress` and `OpeningHoursSpecification`, mapped from `BRANCHES` in `config.ts`. `franquicias/page.tsx` emits a `@graph` with `BreadcrumbList` and a `FAQPage` whose questions are mapped from `FRANCHISE_PROCESS_STEPS`, the same array that renders the process section. `metadataBase` and per-page `alternates.canonical` come from `CONTACT.siteUrl`; `robots.ts` and `sitemap.ts` are route handlers rather than static files.
+**Solution.** `layout.tsx` emits a `Restaurant` JSON-LD node with `hasBranch` containing one `Restaurant` per branch, each with its own `PostalAddress` and `OpeningHoursSpecification`, mapped from `BRANCHES` in `config.ts`. `franquicias/page.tsx` emits a `BreadcrumbList`. JSON is escaped with `<` before it goes into the page.
 
-**Trade-off.** The franchise steps are written as steps, not as questions, so the `FAQPage` markup is a loose fit. `sitemap.ts` sets `lastModified` to build time, which changes on every deploy regardless of content. `robots.ts` and `sitemap.ts` hard-code the site URL instead of reading `CONTACT.siteUrl`.
+**Trade-off.** `sitemap.ts` sets `lastModified` to build time, which changes on every deploy regardless of content. `robots.ts` and `sitemap.ts` hard-code the site URL instead of reading `CONTACT.siteUrl`.
 
 ## Local setup
 
@@ -129,12 +129,9 @@ Business data (branch names, addresses, phone and WhatsApp numbers, opening hour
 
 ## Project status
 
-In production at nova-sushi.com. Content is maintained (photos and phone numbers were last updated in August 2026); feature development is not active.
+In production at nova-sushi.com, updated in December 2026.
 
 Known gaps, in the order I would fix them:
 
-- The `brand.*` colors are defined in a Tailwind v3-style `tailwind.config.ts`, but the project runs Tailwind v4, which only reads a JS config through an explicit `@config` directive, and `globals.css` has neither `@config` nor an `@theme` block. Utilities such as `text-brand-accent` and `bg-brand-accent/10`, used throughout the franchise sections, therefore don't resolve. The `.btn-*` classes hard-code their colors and are unaffected.
 - `public/` holds 178 full-resolution photos (about 325 MB in git); the site uses a handful of them. Unused ones should be removed and the rest pre-sized or moved out of the repo.
-- Duplicate tooling files: two PostCSS configs (`postcss.config.mjs`, `postcss.config.ts`); the `@/components/*` path alias in `tsconfig.json` points at a directory that doesn't exist (imports use `src/...` via `baseUrl`).
-- The Centro and Alta Gracia branches have `mapsEmbed: null`, so only the first branch gets an embedded map.
 - No automated tests and no CI; linting is the only check.

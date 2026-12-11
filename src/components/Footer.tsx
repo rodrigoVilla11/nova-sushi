@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BRANCHES, CONTACT, branchAddress, formatShifts } from "src/lib/config";
 
@@ -7,33 +8,35 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-white/10 pt-10 pb-28 md:pb-10 px-6">
-      <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm text-white/60">
+    <footer className="bg-black border-t border-white/10 pt-14 pb-28 md:pb-10">
+      <div className="mx-auto grid max-w-6xl px-6 grid-cols-1 gap-10 text-sm text-white/60 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Marca */}
+        <div className="space-y-4">
+          <Image src="/hero/logo.png" alt="Nõva Sushi" width={120} height={61} className="h-12 w-auto" />
+          <p className="max-w-xs">Sushi Dog, Sushi Burger y rolls. Delivery y take away en Córdoba y Alta Gracia.</p>
+          <div className="space-y-1.5">
+            <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} block`}>
+              Instagram {CONTACT.instagramHandle}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className={`${linkClass} block`}>
+              {CONTACT.email}
+            </a>
+          </div>
+        </div>
+
         {/* Sucursales */}
         {BRANCHES.map((b) => (
           <div key={b.name} className="space-y-2">
-            <p className="font-semibold text-white text-base tracking-wide">
-              Nõva Sushi {b.name}
-            </p>
-            <a
-              href={b.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClass} block`}
-            >
+            <p className="text-base font-semibold text-white">{b.name}</p>
+            <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} block`}>
               {branchAddress(b)}
             </a>
-            <a
-              href={`https://wa.me/${b.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClass} block`}
-            >
+            <a href={`https://wa.me/${b.whatsapp}`} target="_blank" rel="noopener noreferrer" className={`${linkClass} block`}>
               WhatsApp {b.phone}
             </a>
-            <dl>
+            <dl className="pt-1">
               {b.hours.map((h) => (
-                <div key={h.label} className="mt-1">
+                <div key={h.label} className="mt-0.5">
                   <dt className="inline">{h.label}: </dt>
                   <dd className="inline">{formatShifts(h)}</dd>
                 </div>
@@ -41,37 +44,21 @@ export default function Footer() {
             </dl>
           </div>
         ))}
+      </div>
 
-        {/* Links */}
+      <div className="mx-auto mt-12 max-w-6xl px-6">
+      <div className="flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Navegación del sitio">
-          <ul className="space-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/#menu" className={linkClass}>Carta</Link></li>
-            <li><Link href="/#story" className={linkClass}>Nuestra historia</Link></li>
-            <li><Link href="/#location" className={linkClass}>Ubicación</Link></li>
+            <li><Link href="/#location" className={linkClass}>Locales</Link></li>
+            <li><Link href="/#story" className={linkClass}>Historia</Link></li>
             <li><Link href="/franquicias" className={linkClass}>Franquicias</Link></li>
           </ul>
         </nav>
-
-        {/* Contacto */}
-        <div className="space-y-2">
-          <p className="font-medium text-white/80">Contacto</p>
-          <a
-            href={CONTACT.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${linkClass} block`}
-          >
-            Instagram {CONTACT.instagramHandle}
-          </a>
-          <a href={`mailto:${CONTACT.email}`} className={`${linkClass} block`}>
-            {CONTACT.email}
-          </a>
-        </div>
+        <p>© {year} Nõva Sushi</p>
       </div>
-
-      <p className="mt-8 text-center text-white/40 text-sm">
-        © {year} Nõva Sushi. Todos los derechos reservados.
-      </p>
+      </div>
     </footer>
   );
 }

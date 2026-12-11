@@ -9,7 +9,7 @@ export const STEPS: StoryStep[] = [
     title: "El inicio del sueño",
     text:
       "A los 22 años decidimos emprender: trajimos una franquicia a Córdoba. Empujando con marketing y mucho esfuerzo, aprendimos a manejar un negocio.",
-    media: { type: "image", src: "/nova-sushi.png", alt: "Primer local y primeras campañas" },
+    media: { type: "image", src: "/hero/armando-sushi.jpg", alt: "Manos armando un roll de sushi" },
   },
   {
     id: "nace-nova-2025",
@@ -17,7 +17,7 @@ export const STEPS: StoryStep[] = [
     title: "Nace Nõva Sushi",
     text:
       "Al ver que el valor lo construíamos nosotros, decidimos empezar algo propio. Nace Nõva con foco en innovación: piezas más grandes, Sushi Dog y Sushi Burger.",
-    media: { type: "image", src: "/DSC00013.jpg", alt: "Branding y primeros productos Nõva" },
+    media: { type: "image", src: "/hero/armando-local.jpeg", alt: "Armando el primer local de Nõva Sushi" },
   },
   {
     id: "filosofia",
@@ -33,6 +33,6 @@ export const STEPS: StoryStep[] = [
     title: "Presente: tres sucursales",
     text:
       "Tres locales, en Nueva Córdoba, en el Centro y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
-    media: { type: "image", src: "/nova-sushi.png", alt: "Local y productos virales" },
+    media: { type: "image", src: "/us.jpg", alt: "Los fundadores de Nõva Sushi en el local", position: "50% 20%" },
   },
 ];

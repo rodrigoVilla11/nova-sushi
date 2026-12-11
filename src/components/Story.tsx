@@ -9,7 +9,7 @@ export type StoryStep = {
   label?: string; // año / hito (p.ej. "2019")
   title: string;
   text: string;
-  media?: { type: "image" | "video"; src: string; alt?: string };
+  media?: { type: "image" | "video"; src: string; alt?: string; position?: string };
 };
 
 export default function Story({
@@ -97,6 +97,7 @@ export default function Story({
                       alt={s.media.alt ?? s.title}
                       fill
                       className="object-cover"
+                      style={{ objectPosition: s.media.position ?? "50% 50%" }}
                       sizes="(min-width: 1024px) 50vw, 90vw"
                     />
                   ) : (

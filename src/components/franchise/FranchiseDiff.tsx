@@ -1,35 +1,36 @@
 "use client";
 import { motion } from "framer-motion";
 import { FRANCHISE_TRUST } from "src/data/franchise-data";
+import LineIcon, { type LineIconName } from "src/components/LineIcon";
 
 const DIFFS = [
   {
-    icon: "🍣",
+    icon: "bowl" as LineIconName,
     title: "Producto con identidad",
     desc: "No sos \"otro sushi delivery\". Sushidogs, burgers y hot rolls son formatos propios con identidad visual fuerte. El cliente ya los busca por nombre.",
   },
   {
-    icon: "📋",
+    icon: "clipboard" as LineIconName,
     title: "Sistema operativo completo",
     desc: "Manual de operaciones, fichas técnicas, proveedores homologados. No arrancás de cero: tenés un playbook probado en operación real.",
   },
   {
-    icon: "📣",
+    icon: "megaphone" as LineIconName,
     title: "Marketing incluido",
     desc: "Assets, calendario de contenido y soporte de campañas desde el lanzamiento. No tenés que ser community manager para funcionar bien en digital.",
   },
   {
-    icon: "🎓",
+    icon: "cap" as LineIconName,
     title: "Capacitación real",
     desc: "Onboarding de cocina, atención y manejo de equipo. Tu staff arranca entrenado antes del día 1.",
   },
   {
-    icon: "📊",
+    icon: "chart" as LineIconName,
     title: "Demanda comprobada",
     desc: `${FRANCHISE_TRUST.monthlyOrders}, entre Nueva Córdoba y Alta Gracia. No es una idea — es un modelo que ya funciona y tiene historia.`,
   },
   {
-    icon: "🤝",
+    icon: "handshake" as LineIconName,
     title: "Soporte post-apertura",
     desc: "Acompañamiento activo los primeros 90 días. Tenés a alguien del lado de Nõva cuando lo necesitás.",
   },
@@ -64,7 +65,7 @@ export default function FranchiseDiff() {
               transition={{ duration: 0.45, delay: i * 0.07 }}
               className="p-6 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:ring-white/20 hover:bg-white/[0.07] transition"
             >
-              <span className="text-2xl mb-4 block" aria-hidden="true">{d.icon}</span>
+              <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-accent/15 text-brand-accent"><LineIcon name={d.icon} /></span>
               <h3 className="font-semibold text-lg mb-2">{d.title}</h3>
               <p className="text-sm text-white/60 leading-relaxed">{d.desc}</p>
             </motion.div>

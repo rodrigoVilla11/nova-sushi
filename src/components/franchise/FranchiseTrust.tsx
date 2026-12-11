@@ -1,20 +1,21 @@
 "use client";
 import { motion } from "framer-motion";
 import { FRANCHISE_TRUST } from "src/data/franchise-data";
+import LineIcon, { type LineIconName } from "src/components/LineIcon";
 
 const SIGNALS = [
   {
-    icon: "🧾",
+    icon: "receipt" as LineIconName,
     label: "Entre Nueva Córdoba y Alta Gracia",
     value: FRANCHISE_TRUST.monthlyOrders,
   },
   {
-    icon: "📍",
+    icon: "pin" as LineIconName,
     label: "Tres locales",
     value: "Podés venir a verlos funcionar",
   },
   {
-    icon: "💬",
+    icon: "chat" as LineIconName,
     label: "Tiempo de respuesta",
     value: FRANCHISE_TRUST.responseTime,
   },
@@ -51,7 +52,7 @@ export default function FranchiseTrust() {
               transition={{ duration: 0.4, delay: i * 0.07 }}
               className="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 text-center"
             >
-              <span className="text-2xl mb-3 block" aria-hidden="true">{s.icon}</span>
+              <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-accent/15 text-brand-accent"><LineIcon name={s.icon} size={20} /></span>
               <p className="text-xs text-white/60 mb-1">{s.label}</p>
               <p className="text-sm font-semibold text-white/90">{s.value}</p>
             </motion.div>

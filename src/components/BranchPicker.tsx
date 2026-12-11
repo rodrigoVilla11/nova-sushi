@@ -22,6 +22,7 @@ export default function BranchPicker({
   className,
   wrapperClassName = "inline-block",
   align = "center",
+  placement = "top",
   message = WA_MSG,
   iconSize = 18,
   style,
@@ -32,6 +33,8 @@ export default function BranchPicker({
   wrapperClassName?: string;
   /** "start" o "end" cuando el botón está pegado a un borde, para que la lista no se salga. */
   align?: "center" | "start" | "end";
+  /** "bottom" cuando el botón está arriba de todo (barra de arriba). */
+  placement?: "top" | "bottom";
   /** Mensaje precargado; solo para WhatsApp. */
   message?: string;
   iconSize?: number;
@@ -43,8 +46,18 @@ export default function BranchPicker({
   const listId = useId();
   const isWa = action === "whatsapp";
 
+  // Abrir una lista cierra las otras (por ejemplo, WhatsApp y Pedir online en la barra de arriba).
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== listId) setOpen(false);
+    };
+    window.addEventListener("branchpicker:open", onOther);
+    return () => window.removeEventListener("branchpicker:open", onOther);
+  }, [listId]);
+
   useEffect(() => {
     if (!open) return;
+    window.dispatchEvent(new CustomEvent("branchpicker:open", { detail: listId }));
     function onDown(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
@@ -62,7 +75,7 @@ export default function BranchPicker({
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey, true);
     };
-  }, [open]);
+  }, [open, listId]);
 
   const hrefFor = (b: Branch) =>
     isWa
@@ -85,17 +98,17 @@ export default function BranchPicker({
         {label}
       </button>
 
-      {/* Lista — se ve encima del botón; va después en el DOM para que Tab entre en ella */}
+      {/* Lista — se ve encima (o debajo, con placement="bottom") del botón; va después en el DOM para que Tab entre en ella */}
       <MotionConfig reducedMotion="user">
         <AnimatePresence>
           {open && (
             <motion.div
               id={listId}
-              initial={{ opacity: 0, y: 6, scale: 0.97 }}
+              initial={{ opacity: 0, y: placement === "top" ? 6 : -6, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.97 }}
+              exit={{ opacity: 0, y: placement === "top" ? 6 : -6, scale: 0.97 }}
               transition={{ duration: 0.16 }}
-              className={`absolute bottom-full mb-2 w-64 rounded-2xl bg-neutral-900 ring-1 ring-white/15 shadow-2xl overflow-hidden z-10 text-left ${
+              className={`absolute ${placement === "top" ? "bottom-full mb-2" : "top-full mt-2"} w-64 rounded-2xl bg-neutral-900 ring-1 ring-white/15 shadow-2xl overflow-hidden z-10 text-left ${
                 align === "start" ? "left-0" : align === "end" ? "right-0" : "left-1/2 -translate-x-1/2"
               }`}
             >

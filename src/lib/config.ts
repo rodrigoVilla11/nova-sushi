@@ -30,7 +30,8 @@ export type Branch = {
   whatsapp: string; // solo dígitos: se usa para llamar y para wa.me
   menuUrl: string;
   mapsUrl: string;
-  mapsEmbed: string | null;
+  /** Mapa embebido de Google Maps (sin clave). */
+  mapsEmbed: string;
   hours: readonly OpeningHours[];
 };
 
@@ -87,7 +88,7 @@ export const BRANCHES: readonly Branch[] = [
     whatsapp: "5493512583838",
     menuUrl: "https://gourmetify.pro/menu/nova-sushi-centro",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=27+de+Abril+217+C%C3%B3rdoba+Argentina",
-    mapsEmbed: null,
+    mapsEmbed: "https://maps.google.com/maps?q=27%20de%20Abril%20217%2C%20C%C3%B3rdoba%2C%20Argentina&z=16&output=embed",
     hours: CORDOBA_HOURS,
   },
   {
@@ -98,7 +99,7 @@ export const BRANCHES: readonly Branch[] = [
     whatsapp: "5493547322240",
     menuUrl: "https://gourmetify.pro/menu/nova-sushi-alta-gracia",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rafael+Lozada+87+Alta+Gracia+C%C3%B3rdoba+Argentina",
-    mapsEmbed: null,
+    mapsEmbed: "https://maps.google.com/maps?q=Rafael%20Lozada%2087%2C%20Alta%20Gracia%2C%20C%C3%B3rdoba%2C%20Argentina&z=16&output=embed",
     hours: [
       {
         label: "Lun, mié y jue",

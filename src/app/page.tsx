@@ -1,7 +1,7 @@
-import DotsNav from "src/components/DotsNav";
 import Featured from "src/components/Featured";
 import Hero from "src/components/Hero";
 import Location from "src/components/Location";
+import SiteHeader from "src/components/SiteHeader";
 import MenuShowcase from "src/components/MenuShowcase";
 import HomeFranchiseCTA from "src/components/HomeFranchiseCTA";
 import StickyCTA from "src/components/StickyCTA";
@@ -17,7 +17,7 @@ export default async function Page() {
 
   return (
     <main className="relative">
-      <DotsNav ids={["hero", "destacados", "menu", "location", "story", "franquicias"]} />
+      <SiteHeader />
       <StickyCTA />
 
       {/* ids viven dentro de cada componente */}
