@@ -10,7 +10,6 @@ import FranchiseInvestment from "src/components/franchise/FranchiseInvestment";
 import FranchiseProcess from "src/components/franchise/FranchiseProcess";
 import FranchiseTrust from "src/components/franchise/FranchiseTrust";
 import FranchiseApplyForm from "src/components/franchise/FranchiseApplyForm";
-import { FRANCHISE_PROCESS_STEPS } from "src/data/franchise-data";
 
 const PAGE_URL = `${CONTACT.siteUrl}/franquicias`;
 
@@ -31,19 +30,19 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "/hero/logo.png",
-        width: 300,
-        height: 200,
-        alt: "Nõva Sushi Franquicias",
+        url: "/og-franquicias.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sushi Burger de Nõva Sushi, con el logo y el programa de franquicias",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Franquicias Nõva Sushi | Abrí tu local",
     description:
       "Invertí en franquicia Nõva Sushi. Modelo probado, soporte real, productos únicos.",
-    images: ["/hero/logo.png"],
+    images: ["/og-franquicias.jpg"],
   },
 };
 
@@ -67,17 +66,6 @@ const jsonLd = {
         },
       ],
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: FRANCHISE_PROCESS_STEPS.map((s) => ({
-        "@type": "Question",
-        name: s.title,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: s.desc,
-        },
-      })),
-    },
   ],
 };
 
@@ -86,7 +74,7 @@ export default function FranquiciasPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <nav
         aria-label="Navegación de franquicias"

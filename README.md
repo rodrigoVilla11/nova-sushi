@@ -67,7 +67,7 @@ flowchart LR
 
 ## Stack
 
-- Framework: Next.js 15.4 (App Router), React 19, TypeScript 5 in strict mode.
+- Framework: Next.js 15.5 (App Router), React 19, TypeScript 5 in strict mode.
 - Styling: Tailwind CSS 4 through `@tailwindcss/postcss`; a small button system (`.btn-primary`, `.btn-wa`, `.btn-outline`, `.btn-ghost`) defined with `@apply` in `globals.css`.
 - Animation: framer-motion 12 (scroll-linked transforms, `whileInView` reveals, `AnimatePresence` crossfades).
 - Images: `next/image`, with `remotePatterns` allowing Gourmetify's image paths for dish photos; brand photos are served from `public/`.
@@ -104,28 +104,26 @@ flowchart LR
 
 ## Local setup
 
-Prerequisites: Node.js 20 or newer and npm. (A `pnpm-lock.yaml` is also committed; `package-lock.json` is the one that matches current `package.json`.)
+Prerequisites: Node.js 20 or newer and pnpm 10. `pnpm-lock.yaml` is the only lockfile.
 
 ```bash
 git clone https://github.com/rodrigoVilla11/nova-sushi.git
 cd nova-sushi
-npm install
-npm run dev        # http://localhost:3000
+pnpm install
+pnpm dev            # http://localhost:3000
 ```
 
 Other scripts:
 
 ```bash
-npm run build      # production build
-npm run start      # serve the production build
-npm run lint       # next lint
+pnpm build         # production build
+pnpm start         # serve the production build
+pnpm lint          # next lint
 ```
 
-Environment variables: none are required. The only one referenced in the codebase is optional and belongs to a component that is not currently mounted:
+Environment variables: none.
 
-```
-NEXT_PUBLIC_SPOTIFY_PLAYLIST_ID
-```
+Images for link previews are `public/og.jpg` and `public/og-franquicias.jpg` (1200×630).
 
 Business data (branch names, addresses, phone and WhatsApp numbers, opening hours, menu and map URLs, site URL) is in `src/lib/config.ts`. Franchise numbers and copy are in `src/data/franchise-data.ts`. The menu needs no update: it is read from Gourmetify (`src/lib/menu.ts`).
 
@@ -136,8 +134,7 @@ In production at nova-sushi.com. Content is maintained (photos and phone numbers
 Known gaps, in the order I would fix them:
 
 - The `brand.*` colors are defined in a Tailwind v3-style `tailwind.config.ts`, but the project runs Tailwind v4, which only reads a JS config through an explicit `@config` directive, and `globals.css` has neither `@config` nor an `@theme` block. Utilities such as `text-brand-accent` and `bg-brand-accent/10`, used throughout the franchise sections, therefore don't resolve. The `.btn-*` classes hard-code their colors and are unaffected.
-- Dead code: `src/components/Franchise.tsx` (an earlier version of the franchise section) and `SpotifyBlock.tsx` / `SpotifyEmbed.tsx` are not imported anywhere.
 - `public/` holds 178 full-resolution photos (about 325 MB in git); the site uses a handful of them. Unused ones should be removed and the rest pre-sized or moved out of the repo.
-- Duplicate tooling files: two lockfiles and two PostCSS configs (`postcss.config.mjs`, `postcss.config.ts`); the `@/components/*` path alias in `tsconfig.json` points at a directory that doesn't exist (imports use `src/...` via `baseUrl`).
+- Duplicate tooling files: two PostCSS configs (`postcss.config.mjs`, `postcss.config.ts`); the `@/components/*` path alias in `tsconfig.json` points at a directory that doesn't exist (imports use `src/...` via `baseUrl`).
 - The Centro and Alta Gracia branches have `mapsEmbed: null`, so only the first branch gets an embedded map.
 - No automated tests and no CI; linting is the only check.
