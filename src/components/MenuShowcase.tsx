@@ -116,7 +116,7 @@ export default function MenuShowcase({ menus }: { menus: BranchMenu[] }) {
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder={`Buscar en la carta de ${menu.branch}…`}
+                  placeholder="Buscar en la carta…"
                   className="w-full rounded-full bg-white/10 py-3 pl-10 pr-10 placeholder-white/50 outline-none ring-1 ring-white/15 focus:ring-white/30"
                   aria-label="Buscar platos"
                 />
