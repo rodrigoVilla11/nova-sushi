@@ -8,8 +8,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-white/10 px-6 pt-14 pb-28 md:pb-10">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 text-sm text-white/60 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-black border-t border-white/10 pt-14 pb-28 md:pb-10">
+      <div className="mx-auto grid max-w-6xl px-6 grid-cols-1 gap-10 text-sm text-white/60 sm:grid-cols-2 lg:grid-cols-4">
         {/* Marca */}
         <div className="space-y-4">
           <Image src="/hero/logo.png" alt="Nõva Sushi" width={120} height={61} className="h-12 w-auto" />
@@ -46,7 +46,8 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto mt-12 max-w-6xl px-6">
+      <div className="flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Navegación del sitio">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/#menu" className={linkClass}>Carta</Link></li>
@@ -56,6 +57,7 @@ export default function Footer() {
           </ul>
         </nav>
         <p>© {year} Nõva Sushi</p>
+      </div>
       </div>
     </footer>
   );

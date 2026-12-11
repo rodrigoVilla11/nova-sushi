@@ -33,6 +33,6 @@ export const STEPS: StoryStep[] = [
     title: "Presente: tres sucursales",
     text:
       "Tres locales, en Nueva Córdoba, en el Centro y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
-    media: { type: "image", src: "/us.jpg", alt: "Los fundadores de Nõva Sushi en el local" },
+    media: { type: "image", src: "/us.jpg", alt: "Los fundadores de Nõva Sushi en el local", position: "50% 20%" },
   },
 ];

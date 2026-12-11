@@ -29,7 +29,12 @@ export default function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" aria-label="Nõva Sushi, inicio" className="shrink-0">
+        <Link
+          href="/"
+          aria-label="Nõva Sushi, inicio"
+          className={`shrink-0 transition-opacity duration-300 motion-reduce:transition-none ${solid ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          tabIndex={solid ? 0 : -1}
+        >
           <Image src="/hero/logo.png" alt="" width={96} height={48} className="h-9 w-auto" priority />
         </Link>
         <nav aria-label="Secciones" className="flex items-center gap-7 text-sm text-white/75">

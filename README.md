@@ -30,7 +30,7 @@ src/
   app/
     layout.tsx            root metadata, Restaurant JSON-LD, footer
     page.tsx              home: Hero, Featured, MenuShowcase, Location, Story, HomeFranchiseCTA
-    franquicias/page.tsx  franchise page: metadata, FAQPage + Breadcrumb JSON-LD, 9 sections
+    franquicias/page.tsx  franchise page: metadata, Breadcrumb JSON-LD, 9 sections
     robots.ts, sitemap.ts
   components/             home sections and shared widgets (BranchPicker, SiteHeader, StickyCTA, ...)
   components/franchise/   one component per section of /franquicias
@@ -96,11 +96,11 @@ flowchart LR
 
 ### 3. Structured data generated from the same arrays that render the UI
 
-**Problem.** A local business with three branches needs search engines to understand every location, their hours and the franchise FAQ, and that data must not drift from what the page shows.
+**Problem.** A local business with three branches needs search engines to understand every location, and their hours, and that data must not drift from what the page shows.
 
-**Solution.** `layout.tsx` emits a `Restaurant` JSON-LD node with `hasBranch` containing one `Restaurant` per branch, each with its own `PostalAddress` and `OpeningHoursSpecification`, mapped from `BRANCHES` in `config.ts`. `franquicias/page.tsx` emits a `@graph` with `BreadcrumbList` and a `FAQPage` whose questions are mapped from `FRANCHISE_PROCESS_STEPS`, the same array that renders the process section. `metadataBase` and per-page `alternates.canonical` come from `CONTACT.siteUrl`; `robots.ts` and `sitemap.ts` are route handlers rather than static files.
+**Solution.** `layout.tsx` emits a `Restaurant` JSON-LD node with `hasBranch` containing one `Restaurant` per branch, each with its own `PostalAddress` and `OpeningHoursSpecification`, mapped from `BRANCHES` in `config.ts`. `franquicias/page.tsx` emits a `BreadcrumbList`. JSON is escaped with `<` before it goes into the page.
 
-**Trade-off.** The franchise steps are written as steps, not as questions, so the `FAQPage` markup is a loose fit. `sitemap.ts` sets `lastModified` to build time, which changes on every deploy regardless of content. `robots.ts` and `sitemap.ts` hard-code the site URL instead of reading `CONTACT.siteUrl`.
+**Trade-off.** `sitemap.ts` sets `lastModified` to build time, which changes on every deploy regardless of content. `robots.ts` and `sitemap.ts` hard-code the site URL instead of reading `CONTACT.siteUrl`.
 
 ## Local setup
 

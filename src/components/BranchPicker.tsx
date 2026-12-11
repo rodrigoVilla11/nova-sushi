@@ -46,8 +46,18 @@ export default function BranchPicker({
   const listId = useId();
   const isWa = action === "whatsapp";
 
+  // Abrir una lista cierra las otras (por ejemplo, WhatsApp y Pedir online en la barra de arriba).
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== listId) setOpen(false);
+    };
+    window.addEventListener("branchpicker:open", onOther);
+    return () => window.removeEventListener("branchpicker:open", onOther);
+  }, [listId]);
+
   useEffect(() => {
     if (!open) return;
+    window.dispatchEvent(new CustomEvent("branchpicker:open", { detail: listId }));
     function onDown(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
@@ -65,7 +75,7 @@ export default function BranchPicker({
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey, true);
     };
-  }, [open]);
+  }, [open, listId]);
 
   const hrefFor = (b: Branch) =>
     isWa
