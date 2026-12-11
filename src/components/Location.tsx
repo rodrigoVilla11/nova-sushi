@@ -7,7 +7,9 @@ export default function Location() {
       className="relative py-20 md:py-28 bg-black bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: "url('/hero/fondo3.webp')" }}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      {/* Velo para que los peces del fondo no compitan con el texto */}
+      <div aria-hidden="true" className="absolute inset-0 bg-black/60" />
+      <div className="relative mx-auto max-w-6xl px-6">
         <div className="mb-10 max-w-2xl">
           <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs tracking-wider">
             Locales
