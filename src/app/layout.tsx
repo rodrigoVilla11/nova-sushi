@@ -38,6 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
+const tel = (phone: string) => `+${phone.replace(/D/g, "")}`;
+const postal = (b: (typeof BRANCHES)[number]) => ({
+  "@type": "PostalAddress",
+  streetAddress: b.street,
+  addressLocality: b.locality,
+  addressRegion: "Córdoba",
+  addressCountry: "AR",
+});
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -49,19 +58,15 @@ const jsonLd = {
   image: `${SITE_URL}/og.jpg`,
   logo: `${SITE_URL}/hero/logo.png`,
   sameAs: [CONTACT.instagramUrl],
+  telephone: tel(BRANCHES[0].phone),
+  address: postal(BRANCHES[0]),
   hasBranch: BRANCHES.map((b) => ({
     "@type": "Restaurant",
     name: `Nõva Sushi — ${b.name}`,
-    telephone: b.phone,
+    telephone: tel(b.phone),
     hasMenu: b.menuUrl,
     servesCuisine: ["Sushi"],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: b.street,
-      addressLocality: b.locality,
-      addressRegion: "Córdoba",
-      addressCountry: "AR",
-    },
+    address: postal(b),
     openingHoursSpecification: b.hours.filter((h) => h.days.length > 0).flatMap((h) =>
       h.shifts.map((s) => ({
         "@type": "OpeningHoursSpecification",
