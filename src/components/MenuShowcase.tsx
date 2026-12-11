@@ -1,309 +1,252 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import BranchPicker from "./BranchPicker";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
+import BranchPicker from "./BranchPicker";
+import type { BranchMenu, MenuItem } from "src/lib/menu";
 
-// 1) Tipo que usa la UI
-export type Dish = {
-  id: string;
-  name: string;
-  desc: string;
-  img: string;
-  price: number | null;
-  category: string;
-  tags?: string[];
-};
+const PROMO_NOTE = "Precios de lista. Puede haber promos según el medio de pago: las ves en la carta.";
 
-// 2) Tipamos el JSON crudo y normalizamos al tipo Dish
-type RawDish = {
-  id?: string;
-  name?: string;
-  description?: string;
-  image?: string;
-  img?: string;
-  price?: number;
-  category?: string;
-  tags?: string[];
-};
-
-import rawDishes from "../data/dishes.json" assert { type: "json" };
-
-// helper por si faltara id en algún ítem del JSON
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
-const DISHES: Dish[] = (rawDishes as unknown as RawDish[]).map((d, i) => ({
-  id: d.id ?? `${slug(d.name ?? "dish")}-${i}`,
-  name: d.name ?? "",
-  desc: d.description ?? "",
-  img: d.image ? encodeURI(d.image) : d.img ? encodeURI(d.img) : "",
-  price: typeof d.price === "number" ? d.price : null,
-  category: d.category ?? "Otros",
-  tags: Array.isArray(d.tags) ? d.tags : [],
-}));
-
-export default function MenuShowcase() {
-  const [cat, setCat] = useState<"Todos" | Dish["category"]>("Todos");
+export default function MenuShowcase({ menus }: { menus: BranchMenu[] }) {
+  const [branchIdx, setBranchIdx] = useState(0);
+  const [cat, setCat] = useState(0);
   const [q, setQ] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [open, setOpen] = useState<MenuItem | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQ(q), 250);
     return () => clearTimeout(t);
   }, [q]);
 
-  const CATEGORIES = useMemo(() => {
-    const cats = Array.from(new Set(DISHES.map((d) => d.category))).sort(
-      (a, b) => a.localeCompare(b)
-    );
-    return ["Todos", ...cats] as Array<Dish["category"] | "Todos">;
-  }, []);
+  const menu = menus[branchIdx];
+  const categories = menu?.categories ?? null;
+  const anyMenu = menus.some((m) => m.categories);
 
-  const { filtered, totalCount } = useMemo(() => {
-    const byCat =
-      cat === "Todos" ? DISHES : DISHES.filter((d) => d.category === cat);
-    const byQ = debouncedQ.trim()
-      ? byCat.filter((d) =>
-          [d.name, d.desc, d.tags?.join(" ")]
-            .join(" ")
-            .toLowerCase()
-            .includes(debouncedQ.toLowerCase())
-        )
-      : byCat;
-    return { filtered: byQ.slice(0, 12), totalCount: byQ.length };
-  }, [cat, debouncedQ]);
+  const shown = useMemo(() => {
+    if (!categories) return [];
+    const term = debouncedQ.trim().toLowerCase();
+    if (term) {
+      return categories
+        .flatMap((c) => c.items)
+        .filter((d) => `${d.name} ${d.description}`.toLowerCase().includes(term));
+    }
+    return categories[Math.min(cat, categories.length - 1)]?.items ?? [];
+  }, [categories, cat, debouncedQ]);
+
+  function pickBranch(i: number) {
+    setBranchIdx(i);
+    setCat(0);
+  }
 
   return (
-    <section
-      id="menu"
-      className="min-h-screen flex flex-col justify-center pb-8 bg-no-repeat bg-cover bg-center"
-      style={{ backgroundImage: "url('/hero/fondo3.png')" }}
-    >
+    <section id="menu" className="flex min-h-screen flex-col justify-center bg-neutral-950 py-20">
       <div className="mx-auto w-full max-w-6xl px-6">
         <header className="mb-8 space-y-5">
           <div>
-            <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs tracking-wider mb-3">
-              Nuestro menú
+            <span className="mb-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs tracking-wider">
+              Nuestra carta
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold leading-tight">
-              Elegí lo que se te antoja.
-            </h2>
-            <p className="mt-2 text-white/60 text-base">
-              Sushidogs, burgers, rolls y más — entrá al menú para ver el detalle completo.
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Elegí lo que se te antoja.</h2>
+            <p className="mt-2 text-base text-white/60">
+              Es la misma carta en la que pedís online, con sus precios de lista.
             </p>
           </div>
 
-          {/* Categorías: scroll horizontal en mobile, wrap en desktop */}
-          <div
-            className="flex items-center gap-2 overflow-x-auto md:flex-wrap md:justify-center pb-1 md:pb-0 no-scrollbar"
-            role="tablist"
-            aria-label="Categorías de la carta"
-          >
-            {CATEGORIES.map((c) => {
-              const active = cat === c;
-              return (
-                <button
-                  key={c}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCat(c)}
-                  className={`whitespace-nowrap px-3 py-1 rounded-full text-sm ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50
-          ${
-            active
-              ? "bg-white text-black ring-white"
-              : "bg-black ring-white/20 text-white/80 hover:bg-white/10"
-          }`}
-                >
-                  {c}
-                </button>
-              );
-            })}
+          {/* Sucursal */}
+          <div role="group" aria-label="Sucursal" className="flex flex-wrap gap-2">
+            {menus.map((m, i) => (
+              <button
+                key={m.branch}
+                type="button"
+                aria-pressed={i === branchIdx}
+                onClick={() => pickBranch(i)}
+                className={`rounded-full px-4 py-2 text-sm font-medium ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                  i === branchIdx
+                    ? "bg-[#e8e0cf] text-black ring-[#e8e0cf]"
+                    : "bg-black text-white/80 ring-white/20 hover:bg-white/10"
+                }`}
+              >
+                {m.branch}
+              </button>
+            ))}
           </div>
 
-          {/* Buscador con icono y limpiar */}
-          <div className="relative">
-            <span className="pointer-events-none absolute inset-y-0 left-3 grid place-items-center">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                className="opacity-70"
-                aria-hidden="true"
+          {categories && (
+            <>
+              <div
+                className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:pb-0"
+                role="tablist"
+                aria-label="Categorías de la carta"
               >
-                <path
-                  fill="currentColor"
-                  d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                {categories.map((c, i) => {
+                  const active = !debouncedQ.trim() && cat === i;
+                  return (
+                    <button
+                      key={c.name}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setCat(i);
+                        setQ("");
+                        setDebouncedQ("");
+                      }}
+                      className={`whitespace-nowrap rounded-full px-3 py-1 text-sm ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                        active
+                          ? "bg-white text-black ring-white"
+                          : "bg-black text-white/80 ring-white/20 hover:bg-white/10"
+                      }`}
+                    >
+                      {c.name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-3 grid place-items-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" className="opacity-70" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                    />
+                  </svg>
+                </span>
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Buscar en la carta…"
+                  className="w-full rounded-full bg-white/10 py-3 pl-10 pr-10 placeholder-white/50 outline-none ring-1 ring-white/15 focus:ring-white/30"
+                  aria-label="Buscar platos"
                 />
-              </svg>
-            </span>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Buscar por nombre, descripción o tags…"
-              className="w-full rounded-full bg-white/10 placeholder-white/50 pl-10 pr-10 py-3 outline-none ring-1 ring-white/15 focus:ring-white/30"
-              aria-label="Buscar platos"
-            />
-            {q && (
-              <button
-                onClick={() => setQ("")}
-                className="absolute inset-y-0 right-2 my-auto h-7 w-7 grid place-items-center rounded-full hover:bg-white/10"
-                aria-label="Limpiar búsqueda"
-                title="Limpiar"
-              >
-                ✕
-              </button>
-            )}
-          </div>
+                {q && (
+                  <button
+                    type="button"
+                    onClick={() => setQ("")}
+                    className="absolute inset-y-0 right-2 my-auto grid h-7 w-7 place-items-center rounded-full hover:bg-white/10"
+                    aria-label="Limpiar búsqueda"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </header>
 
-        {/* Estado vacío */}
-        {filtered.length === 0 && (
+        {!categories && (
+          <div className="rounded-2xl bg-white/5 p-6 text-center ring-1 ring-white/10">
+            <p className="text-white/70">
+              {anyMenu
+                ? `Ahora no pudimos mostrar la carta de ${menu.branch} acá.`
+                : "Ahora no pudimos mostrar la carta acá."}{" "}
+              Mirala completa en la página de pedidos.
+            </p>
+            <div className="mt-4 flex justify-center">
+              {anyMenu ? (
+                <a href={menu.menuUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-7 py-3">
+                  Ver la carta de {menu.branch} →
+                </a>
+              ) : (
+                <BranchPicker action="menu" className="btn-primary px-7 py-3" label="Ver la carta →" />
+              )}
+            </div>
+          </div>
+        )}
+
+        {categories && shown.length === 0 && (
           <div className="py-16 text-center">
-            <p className="text-white/60 text-lg">
-              No encontramos platos para{" "}
-              <span className="text-white/90">&ldquo;{q}&rdquo;</span>
+            <p className="text-lg text-white/60">
+              No encontramos platos para <span className="text-white/90">&ldquo;{q}&rdquo;</span>
             </p>
             <button
-              onClick={() => {
-                setQ("");
-                setCat("Todos");
-              }}
-              className="mt-4 px-4 py-2 rounded-full bg-white/10 text-white/80 text-sm hover:bg-white/20 transition"
+              type="button"
+              onClick={() => setQ("")}
+              className="mt-4 rounded-full bg-white/10 px-4 py-2 text-sm text-white/80 transition hover:bg-white/20"
             >
-              Ver todos los platos
+              Ver la carta
             </button>
           </div>
         )}
 
-        {/* Mobile: carrusel snap; Desktop: grid */}
-        {filtered.length > 0 && (
+        {categories && shown.length > 0 && (
           <>
-            <div className="md:hidden -mx-4 px-4">
-              <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2">
-                {filtered.map((d) => (
-                  <li key={d.id} className="snap-start shrink-0 w-[74%]">
-                    <Card dish={d} onOpen={() => setOpenId(d.id)} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="hidden md:grid grid-cols-12 gap-5">
-              {filtered.map((d) => (
-                <div key={d.id} className="col-span-12 sm:col-span-6 lg:col-span-4">
-                  <Card dish={d} onOpen={() => setOpenId(d.id)} />
-                </div>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {shown.map((d) => (
+                <li key={d.id}>
+                  <Card dish={d} onOpen={() => setOpen(d)} />
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {totalCount > 12 && (
-              <p className="mt-3 text-center text-white/50 text-xs">
-                Mostrando 12 de {totalCount} platos
-              </p>
-            )}
-
-            <div className="mt-6 text-center">
-              <BranchPicker
-                action="menu"
-                className="btn-primary px-7 py-3"
-                label="Ver menú completo →"
-              />
+            <p className="mt-6 text-center text-xs text-white/50">{PROMO_NOTE}</p>
+            <div className="mt-4 text-center">
+              <a href={menu.menuUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-7 py-3">
+                Pedir en {menu.branch} →
+              </a>
             </div>
           </>
         )}
       </div>
 
-      <AnimatePresence>
-        {openId && (
-          <DishModal
-            dish={DISHES.find((d) => d.id === openId)!}
-            onClose={() => setOpenId(null)}
-          />
-        )}
-      </AnimatePresence>
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence>
+          {open && menu && <DishModal dish={open} menu={menu} onClose={() => setOpen(null)} />}
+        </AnimatePresence>
+      </MotionConfig>
     </section>
   );
 }
 
-function Card({ dish, onOpen }: { dish: Dish; onOpen: () => void }) {
+function Photo({ dish, sizes }: { dish: MenuItem; sizes: string }) {
+  if (!dish.imageUrl) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-neutral-900">
+        <Image src="/hero/logo.png" alt="" width={120} height={80} className="opacity-40" />
+      </div>
+    );
+  }
+  return <Image src={dish.imageUrl} alt={dish.name} fill sizes={sizes} className="object-cover" />;
+}
+
+function Card({ dish, onOpen }: { dish: MenuItem; onOpen: () => void }) {
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
-      className="group bg-white/5 rounded-2xl overflow-hidden ring-1 ring-white/10 hover:ring-white/25 hover:-translate-y-0.5 transition-all duration-200"
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group flex h-full w-full flex-row overflow-hidden rounded-2xl bg-white/5 text-left ring-1 ring-white/10 transition hover:ring-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:flex-col"
     >
-      <div className="relative h-48">
-        <Image
-          src={dish.img}
-          alt={dish.name}
-          fill
-          className="object-contain"
-          sizes="(max-width: 768px) 74vw, (max-width: 1024px) 50vw, 33vw"
-        />
-        {/* fade rectangular a negro */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            boxShadow: `
-              inset 0 50px 60px -40px rgba(0,0,0,0.9),
-              inset 0 -50px 60px -40px rgba(0,0,0,0.9),
-              inset 50px 0 60px -40px rgba(0,0,0,0.9),
-              inset -50px 0 60px -40px rgba(0,0,0,0.9)
-            `,
-          }}
-        />
+      <div className={`relative w-28 shrink-0 sm:aspect-[4/3] sm:w-full ${dish.outOfStock ? "opacity-50" : ""}`}>
+        <Photo dish={dish} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 112px" />
       </div>
-
-      <div className="p-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-semibold text-base leading-snug">{dish.name}</h3>
-        </div>
-
-        <p className="mt-1 text-sm text-white/70 line-clamp-2">{dish.desc}</p>
-
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 flex-wrap">
-            {dish.tags?.map((t) => (
-              <span
-                key={t}
-                className="text-[11px] uppercase tracking-wider bg-white/10 px-2 py-0.5 rounded-full"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          <button
-            onClick={onOpen}
-            className="btn-primary shrink-0 text-xs px-3 py-1"
-          >
-            VER DETALLE
-          </button>
+      <div className="flex min-w-0 flex-1 flex-col p-4">
+        <h3 className="font-semibold leading-snug">{dish.name}</h3>
+        {dish.description && <p className="mt-1 line-clamp-2 text-sm text-white/70">{dish.description}</p>}
+        <div className="mt-auto flex items-center gap-2 pt-3">
+          {dish.priceLabel && <span className="font-semibold">{dish.priceLabel}</span>}
+          {dish.outOfStock && (
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-white/70">
+              Sin stock
+            </span>
+          )}
         </div>
       </div>
-    </motion.article>
+    </button>
   );
 }
 
-function DishModal({ dish, onClose }: { dish: Dish; onClose: () => void }) {
+function DishModal({ dish, menu, onClose }: { dish: MenuItem; menu: BranchMenu; onClose: () => void }) {
   const modalRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    // Foco al abrir
+    const opener = document.activeElement as HTMLElement | null;
     modalRef.current?.focus();
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key === "Tab") {
@@ -313,23 +256,23 @@ function DishModal({ dish, onClose }: { dish: Dish; onClose: () => void }) {
         if (!focusable?.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
       }
     };
-
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      opener?.focus();
+    };
+  }, []);
+
+  const wa = `https://wa.me/${menu.whatsapp}?text=${encodeURIComponent(`¡Hola! Quiero pedir ${dish.name}.`)}`;
 
   return (
     <motion.div
@@ -349,59 +292,38 @@ function DishModal({ dish, onClose }: { dish: Dish; onClose: () => void }) {
         initial={{ scale: 0.96, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.98, opacity: 0 }}
-        transition={{ duration: 0.25 }}
-        className="w-full max-w-lg rounded-2xl overflow-hidden bg-black ring-1 ring-white/10 outline-none"
+        transition={{ duration: 0.2 }}
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-black outline-none ring-1 ring-white/10"
       >
-        <div className="relative h-64">
-          <Image
-            src={dish.img}
-            alt={dish.name}
-            fill
-            className="object-contain"
-            sizes="(max-width: 768px) 100vw, 512px"
-          />
+        <div className="relative aspect-[4/3]">
+          <Photo dish={dish} sizes="(max-width: 768px) 100vw, 512px" />
           <button
+            type="button"
             onClick={onClose}
-            className="absolute top-3 right-3 h-8 w-8 grid place-items-center rounded-full bg-black/60 hover:bg-black/80"
+            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/70 hover:bg-black/90"
             aria-label="Cerrar detalle del plato"
           >
             ✕
           </button>
         </div>
         <div className="p-5">
-          <div>
-            <h3 id="dish-modal-title" className="text-xl font-semibold leading-snug">
-              {dish.name}
-            </h3>
-          </div>
-          <p className="mt-2 text-white/70 text-sm leading-relaxed">{dish.desc}</p>
-          {dish.tags && dish.tags.length > 0 && (
-            <div className="mt-3 flex gap-1.5 flex-wrap">
-              {dish.tags.map((t) => (
-                <span
-                  key={t}
-                  className="text-[11px] uppercase tracking-wider bg-white/10 px-2 py-0.5 rounded-full"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <BranchPicker
-              action="menu"
-              wrapperClassName="flex-1"
-              className="btn-primary w-full text-center px-6 py-3"
-              label="Pedir online →"
-            />
-            <BranchPicker
-              action="whatsapp"
-              wrapperClassName="flex-1"
-              className="btn-wa w-full justify-center px-6 py-3"
-              label="WhatsApp"
-              iconSize={16}
-              message={`¡Hola! Quiero pedir ${dish.name}.`}
-            />
+          <h3 id="dish-modal-title" className="text-xl font-semibold leading-snug">
+            {dish.name}
+          </h3>
+          <p className="mt-1 text-white/70">
+            {dish.priceLabel}
+            {dish.outOfStock && " · Sin stock por ahora"}
+            <span className="text-white/50"> · {menu.branch}</span>
+          </p>
+          {dish.description && <p className="mt-3 text-sm leading-relaxed text-white/70">{dish.description}</p>}
+          <p className="mt-3 text-xs text-white/50">{PROMO_NOTE}</p>
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row">
+            <a href={menu.menuUrl} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1 px-6 py-3 text-center">
+              Pedir en {menu.branch} →
+            </a>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-wa flex-1 justify-center px-6 py-3">
+              WhatsApp
+            </a>
           </div>
         </div>
       </motion.div>

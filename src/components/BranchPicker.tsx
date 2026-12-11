@@ -30,8 +30,8 @@ export default function BranchPicker({
   label: string;
   className?: string;
   wrapperClassName?: string;
-  /** "start" cuando el botón está pegado al borde izquierdo, para que la lista no se salga. */
-  align?: "center" | "start";
+  /** "start" o "end" cuando el botón está pegado a un borde, para que la lista no se salga. */
+  align?: "center" | "start" | "end";
   /** Mensaje precargado; solo para WhatsApp. */
   message?: string;
   iconSize?: number;
@@ -96,7 +96,7 @@ export default function BranchPicker({
               exit={{ opacity: 0, y: 6, scale: 0.97 }}
               transition={{ duration: 0.16 }}
               className={`absolute bottom-full mb-2 w-64 rounded-2xl bg-neutral-900 ring-1 ring-white/15 shadow-2xl overflow-hidden z-10 text-left ${
-                align === "start" ? "left-0" : "left-1/2 -translate-x-1/2"
+                align === "start" ? "left-0" : align === "end" ? "right-0" : "left-1/2 -translate-x-1/2"
               }`}
             >
               <p className="px-4 pt-3 pb-1 text-xs text-white/50 tracking-wider">
