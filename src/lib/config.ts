@@ -50,22 +50,22 @@ export const BRANCHES: readonly Branch[] = [
     mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.3513947933784!2d-64.19434892468284!3d-31.431991697005405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432a3375f3deab1%3A0x96540e6d01fdbe4d!2sN%C3%95VA%20SUSHI%20NUEVA!5e0!3m2!1ses!2sar!4v1754881681784!5m2!1ses!2sar",
     hours: [
       {
-        label: "Lunes, miércoles y jueves",
+        label: "Lun, mié y jue",
         days: ["Monday", "Wednesday", "Thursday"],
         shifts: [{ opens: "11:30", closes: "23:00" }],
       },
       {
-        label: "Martes y domingo",
+        label: "Mar y dom",
         days: ["Tuesday", "Sunday"],
         shifts: [{ opens: "19:00", closes: "23:00" }],
       },
       {
-        label: "Viernes",
+        label: "Vie",
         days: ["Friday"],
         shifts: [{ opens: "11:30", closes: "23:59" }],
       },
       {
-        label: "Sábado",
+        label: "Sáb",
         days: ["Saturday"],
         shifts: [{ opens: "19:00", closes: "23:59" }],
       },
@@ -82,7 +82,7 @@ export const BRANCHES: readonly Branch[] = [
     mapsEmbed: null,
     hours: [
       {
-        label: "Lunes, miércoles y jueves",
+        label: "Lun, mié y jue",
         days: ["Monday", "Wednesday", "Thursday"],
         shifts: [
           { opens: "11:30", closes: "14:30" },
@@ -90,12 +90,12 @@ export const BRANCHES: readonly Branch[] = [
         ],
       },
       {
-        label: "Martes y domingo",
+        label: "Mar y dom",
         days: ["Tuesday", "Sunday"],
         shifts: [{ opens: "19:00", closes: "23:00" }],
       },
       {
-        label: "Viernes",
+        label: "Vie",
         days: ["Friday"],
         shifts: [
           { opens: "11:30", closes: "14:30" },
@@ -103,7 +103,7 @@ export const BRANCHES: readonly Branch[] = [
         ],
       },
       {
-        label: "Sábado",
+        label: "Sáb",
         days: ["Saturday"],
         shifts: [{ opens: "19:00", closes: "23:59" }],
       },
