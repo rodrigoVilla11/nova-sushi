@@ -64,7 +64,7 @@ export default function Location() {
                   </a>
                   <dl className="text-sm text-white/70">
                     {b.hours.map((h) => (
-                      <div key={h.label} className="flex flex-wrap justify-between gap-x-3">
+                      <div key={h.label} className="flex flex-wrap justify-between gap-x-2">
                         <dt>{h.label}</dt>
                         <dd className="ml-auto">{formatShifts(h)}</dd>
                       </div>
