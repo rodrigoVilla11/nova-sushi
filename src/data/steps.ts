@@ -12,14 +12,6 @@ export const STEPS: StoryStep[] = [
     media: { type: "image", src: "/nova-sushi.png", alt: "Primer local y primeras campañas" },
   },
   {
-    id: "aprendizaje-23-24",
-    label: "2023–2024",
-    title: "Aprendizaje y resiliencia",
-    text:
-      "Proveedores, equipo, liderazgo y jornadas de 18 horas (7 a 23). Con constancia, las ventas crecieron y la comunidad empezó a conocernos.",
-    media: { type: "image", src: "/hero/kitchen.jpeg", alt: "Equipo en cocina y operaciones" },
-  },
-  {
     id: "nace-nova-2025",
     label: "2025",
     title: "Nace Nõva Sushi",
@@ -42,13 +34,5 @@ export const STEPS: StoryStep[] = [
     text:
       "Tres locales, en Nueva Córdoba, en el Centro y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
     media: { type: "image", src: "/nova-sushi.png", alt: "Local y productos virales" },
-  },
-  {
-    id: "futuro",
-    label: "Futuro",
-    title: "Franquiciar y expandir",
-    text:
-      "Primero franquicias en Córdoba, luego expansión nacional y, a futuro, internacional.",
-    media: { type: "image", src: "/hero/expansion.png", alt: "Mapa de expansión y aperturas" },
   },
 ];

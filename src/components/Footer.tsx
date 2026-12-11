@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-white/10 py-10 px-6">
+    <footer className="bg-black border-t border-white/10 pt-10 pb-28 md:pb-10 px-6">
       <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm text-white/60">
         {/* Sucursales */}
         {BRANCHES.map((b) => (

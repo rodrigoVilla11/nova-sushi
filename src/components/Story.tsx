@@ -33,8 +33,7 @@ export default function Story({
     <section
       id="story"
       ref={ref}
-      className="relative py-20 md:py-28 bg-center"
-      style={{ backgroundImage: "url('/hero/fondo3.png')" }}
+      className="relative py-20 md:py-28 bg-black"
     >
       {/* fondo sutil */}
       <motion.div

@@ -41,13 +41,13 @@ body {
     color: #000;
   }
 
-  /* WhatsApp green (#25D366) + text-white — contraste 4.5:1 */
+  /* WhatsApp green (#25D366) + texto negro — contraste 11:1 (en blanco daba 2:1) */
   .btn-wa {
     @apply inline-flex items-center gap-2 rounded-full font-semibold tracking-wide transition
            hover:brightness-110 active:scale-95
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50;
     background-color: #25D366;
-    color: #fff;
+    color: #000;
   }
 
   /* border + text-white sobre fondo oscuro */

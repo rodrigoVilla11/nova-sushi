@@ -5,6 +5,7 @@ type Props = { ids: string[] };
 
 const SECTION_LABELS: Record<string, string> = {
   hero: "Inicio",
+  destacados: "Sushi Dog y Sushi Burger",
   menu: "Menú de platos",
   story: "Nuestra historia",
   location: "Ubicación",
@@ -34,7 +35,7 @@ export default function DotsNav({ ids }: Props) {
   }, [ids]);
 
   return (
-    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center">
+    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center">
       {ids.map((id) => (
         <button
           key={id}
@@ -45,7 +46,7 @@ export default function DotsNav({ ids }: Props) {
         >
           <span
             className={`block w-3 h-3 rounded-full transition ring-1 ring-white/30
-              ${active === id ? "scale-125 bg-brand-accent" : "bg-white/40 hover:bg-white"}`}
+              ${active === id ? "scale-125 bg-[#e8e0cf]" : "bg-white/40 hover:bg-white"}`}
           />
         </button>
       ))}
