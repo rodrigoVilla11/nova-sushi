@@ -49,7 +49,7 @@ export default function MenuShowcase({ menus }: { menus: BranchMenu[] }) {
             </span>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">Elegí lo que se te antoja.</h2>
             <p className="mt-2 text-base text-white/60">
-              Es la misma carta en la que pedís online, con los precios de hoy.
+              Es la misma carta en la que pedís online, con sus precios de lista.
             </p>
           </div>
 

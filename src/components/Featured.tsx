@@ -4,13 +4,13 @@ import BranchPicker from "./BranchPicker";
 const ITEMS = [
   {
     name: "Sushi Dog",
-    text: "Un roll entero rebozado en panko, abierto como un pancho y cargado arriba.",
+    text: "El sushi en formato pancho. Mirá todas las versiones en la carta.",
     img: "/hero/sushidog-la.jpg",
     alt: "Sushi Dog servido sobre una bandeja negra",
   },
   {
     name: "Sushi Burger",
-    text: "Una hamburguesa de arroz rebozada, con relleno generoso. Se come con las manos.",
+    text: "El sushi en formato hamburguesa, de 500 gramos.",
     img: "/hero/furai-smash.jpg",
     alt: "Sushi Burger Furai Smash cortada al medio",
   },
@@ -48,8 +48,9 @@ export default function Featured({
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-xl font-semibold">{it.name}</h3>
                   {prices[i] && (
-                    <p className="text-sm text-white/70">
+                    <p className="text-right text-sm text-white/70">
                       desde <span className="font-semibold text-white">{prices[i]}</span>
+                      <span className="block text-xs text-white/50">de lista</span>
                     </p>
                   )}
                 </div>
@@ -65,8 +66,8 @@ export default function Featured({
             </article>
           ))}
         </div>
-        <p className="mt-4 text-xs text-white/50">
-          Precios de lista. Puede haber promos según el medio de pago: las ves en la carta.
+        <p className="mt-4 text-sm text-white/70">
+          Según el medio de pago puede haber promos que bajan el precio: las ves en la carta al pedir.
         </p>
       </div>
     </section>

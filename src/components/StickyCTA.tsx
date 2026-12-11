@@ -23,7 +23,7 @@ export default function StickyCTA() {
   return (
     <>
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-white/10 bg-black/90 px-4 pt-3 backdrop-blur pb-[max(0.75rem,env(safe-area-inset-bottom))] transition duration-300 md:hidden ${hidden}`}
+        className={`fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-white/10 bg-black/90 px-4 pt-3 backdrop-blur pb-[max(0.75rem,env(safe-area-inset-bottom))] transition duration-300 motion-reduce:transition-none md:hidden ${hidden}`}
       >
         <BranchPicker
           action="menu"
@@ -40,7 +40,7 @@ export default function StickyCTA() {
           label="WhatsApp"
         />
       </div>
-      <div className={`fixed bottom-6 right-6 z-40 hidden transition duration-300 md:block ${hidden}`}>
+      <div className={`fixed bottom-6 right-6 z-40 hidden transition duration-300 motion-reduce:transition-none md:block ${hidden}`}>
         <BranchPicker
           action="whatsapp"
           align="end"
