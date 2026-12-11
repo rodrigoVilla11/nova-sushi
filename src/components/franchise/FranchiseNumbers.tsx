@@ -22,7 +22,7 @@ export default function FranchiseNumbers() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-8">
           {FRANCHISE_METRICS.map((m, i) => (
             <motion.div
               key={m.label}
@@ -50,7 +50,7 @@ export default function FranchiseNumbers() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-12 text-center text-xs text-white/60 max-w-2xl mx-auto leading-relaxed"
         >
-          Los números corresponden al local propio de la marca. Los resultados individuales dependen
+          Los números corresponden a la operación propia de la marca. Los resultados individuales dependen
           de la ubicación, la operación y el capital invertido. Compartimos proyecciones detalladas
           durante el proceso de evaluación.
         </motion.p>

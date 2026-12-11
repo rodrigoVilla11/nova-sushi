@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { CONTACT } from "src/lib/config";
+import { BRANCHES, CONTACT } from "src/lib/config";
 import Footer from "src/components/Footer";
 
 const SITE_URL = CONTACT.siteUrl;
@@ -8,7 +8,7 @@ const SITE_URL = CONTACT.siteUrl;
 export const metadata: Metadata = {
   title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
   description:
-    "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 2 locales. Lunes a viernes desde las 11:30 hs.",
+    "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 2 locales.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
@@ -38,27 +38,6 @@ export const metadata: Metadata = {
   },
 };
 
-const openingHours = [
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "11:30",
-    closes: "14:30",
-  },
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "18:00",
-    closes: "23:00",
-  },
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Saturday", "Sunday"],
-    opens: "19:00",
-    closes: "23:59",
-  },
-];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -68,35 +47,26 @@ const jsonLd = {
   servesCuisine: ["Sushi", "Japonesa", "Fusión"],
   priceRange: "$$",
   image: `${SITE_URL}/hero/logo.png`,
-  openingHoursSpecification: openingHours,
-  hasBranch: [
-    {
-      "@type": "Restaurant",
-      name: "Nõva Sushi — Nueva Córdoba",
-      telephone: "+54 9 351 258 3838",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Ambrosio Olmos 939",
-        addressLocality: "Córdoba",
-        addressRegion: "Córdoba",
-        addressCountry: "AR",
-      },
-      openingHoursSpecification: openingHours,
+  hasBranch: BRANCHES.map((b) => ({
+    "@type": "Restaurant",
+    name: `Nõva Sushi — ${b.name}`,
+    telephone: b.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.street,
+      addressLocality: b.locality,
+      addressRegion: "Córdoba",
+      addressCountry: "AR",
     },
-    {
-      "@type": "Restaurant",
-      name: "Nõva Sushi — Alta Gracia",
-      telephone: "+54 9 3547 32-2240",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Rafael Lozada 87",
-        addressLocality: "Alta Gracia",
-        addressRegion: "Córdoba",
-        addressCountry: "AR",
-      },
-      openingHoursSpecification: openingHours,
-    },
-  ],
+    openingHoursSpecification: b.hours.flatMap((h) =>
+      h.shifts.map((s) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.days,
+        opens: s.opens,
+        closes: s.closes,
+      }))
+    ),
+  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

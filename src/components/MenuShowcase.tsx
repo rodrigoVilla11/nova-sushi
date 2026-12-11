@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CONTACT } from "src/lib/config";
+import BranchPicker from "./BranchPicker";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -210,15 +210,11 @@ export default function MenuShowcase() {
             )}
 
             <div className="mt-6 text-center">
-              <a
-                href={CONTACT.pedisyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ver menú completo en Pedisy (abre en nueva pestaña)"
+              <BranchPicker
+                action="menu"
                 className="btn-primary px-7 py-3"
-              >
-                Ver menú completo →
-              </a>
+                label="Ver menú completo →"
+              />
             </div>
           </>
         )}
@@ -392,25 +388,20 @@ function DishModal({ dish, onClose }: { dish: Dish; onClose: () => void }) {
             </div>
           )}
           <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a
-              href={CONTACT.pedisyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary flex-1 text-center px-6 py-3"
-            >
-              Pedir online →
-            </a>
-            <a
-              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`¡Hola! Quiero pedir ${dish.name}.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-wa justify-center flex-1 px-6 py-3"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                <path d="M16.004 2.003c-7.74 0-14 6.262-14 14 0 2.465.648 4.87 1.884 6.992l-1.996 7.324 7.512-1.968c2.057 1.122 4.375 1.711 6.738 1.711h.002c7.74 0 14-6.262 14-14s-6.26-14.059-14-14.059zM16.002 26.941c-2.07 0-4.084-.555-5.844-1.605l-.418-.246-4.457 1.168 1.184-4.34-.273-.445c-1.168-1.902-1.785-4.09-1.785-6.34 0-6.605 5.383-11.984 12-11.984 3.199 0 6.207 1.246 8.469 3.504 2.266 2.27 3.516 5.277 3.516 8.48-.001 6.615-5.384 12.008-12.392 12.008zM22.602 19.441c-.336-.168-1.992-.984-2.301-1.098-.309-.113-.535-.168-.762.168s-.871 1.098-1.07 1.328c-.197.223-.395.252-.73.084-.336-.168-1.418-.523-2.699-1.672-1-.891-1.672-1.992-1.871-2.328-.197-.336-.021-.516.148-.684.152-.152.336-.395.504-.59.168-.197.223-.336.336-.559.113-.223.057-.418-.029-.59-.084-.168-.762-1.84-1.043-2.523-.275-.66-.555-.57-.762-.582-.195-.012-.418-.014-.641-.014s-.59.084-.898.418c-.309.336-1.18 1.152-1.18 2.812s1.207 3.266 1.375 3.492c.168.223 2.367 3.613 5.73 5.059.801.344 1.426.551 1.914.703.805.256 1.539.219 2.121.133.648-.098 1.992-.812 2.273-1.598.281-.785.281-1.457.197-1.598-.084-.141-.309-.223-.645-.391z" />
-              </svg>
-              WhatsApp
-            </a>
+            <BranchPicker
+              action="menu"
+              wrapperClassName="flex-1"
+              className="btn-primary w-full text-center px-6 py-3"
+              label="Pedir online →"
+            />
+            <BranchPicker
+              action="whatsapp"
+              wrapperClassName="flex-1"
+              className="btn-wa w-full justify-center px-6 py-3"
+              label="WhatsApp"
+              iconSize={16}
+              message={`¡Hola! Quiero pedir ${dish.name}.`}
+            />
           </div>
         </div>
       </motion.div>

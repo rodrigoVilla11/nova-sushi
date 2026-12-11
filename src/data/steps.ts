@@ -36,11 +36,11 @@ export const STEPS: StoryStep[] = [
     media: { type: "image", src: "/hero/corte-salmon.jpg", alt: "Mise en place y producto fresco" },
   },
   {
-    id: "presente-2025",
-    label: "2025",
-    title: "Presente: Ambrosio Olmos",
+    id: "presente",
+    label: "Hoy",
+    title: "Presente: dos sucursales",
     text:
-      "Un local en Ambrosio Olmos, 30–90 pedidos diarios, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
+      "Dos locales, en Nueva Córdoba y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
     media: { type: "image", src: "/nova-sushi.png", alt: "Local y productos virales" },
   },
   {

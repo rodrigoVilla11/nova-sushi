@@ -7,7 +7,6 @@ import FranchiseDiff from "src/components/franchise/FranchiseDiff";
 import FranchiseNumbers from "src/components/franchise/FranchiseNumbers";
 import FranchiseFormats from "src/components/franchise/FranchiseFormats";
 import FranchiseInvestment from "src/components/franchise/FranchiseInvestment";
-import FranchiseROI from "src/components/franchise/FranchiseROI";
 import FranchiseProcess from "src/components/franchise/FranchiseProcess";
 import FranchiseTrust from "src/components/franchise/FranchiseTrust";
 import FranchiseApplyForm from "src/components/franchise/FranchiseApplyForm";
@@ -116,7 +115,6 @@ export default function FranquiciasPage() {
         <FranchiseNumbers />
         <FranchiseFormats />
         <FranchiseInvestment />
-        <FranchiseROI />
         <FranchiseProcess />
         <FranchiseTrust />
         <FranchiseApplyForm />

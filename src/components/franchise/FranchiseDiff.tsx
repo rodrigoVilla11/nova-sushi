@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { FRANCHISE_METRICS } from "src/data/franchise-data";
+import { FRANCHISE_TRUST } from "src/data/franchise-data";
 
 const DIFFS = [
   {
@@ -26,7 +26,7 @@ const DIFFS = [
   {
     icon: "📊",
     title: "Demanda comprobada",
-    desc: `El local de Córdoba procesa ${FRANCHISE_METRICS[0].value} pedidos diarios. No es una idea — es un modelo que ya funciona y tiene historia.`,
+    desc: `${FRANCHISE_TRUST.monthlyOrders}, entre las dos sucursales. No es una idea — es un modelo que ya funciona y tiene historia.`,
   },
   {
     icon: "🤝",

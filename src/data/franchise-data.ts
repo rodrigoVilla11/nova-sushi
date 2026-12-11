@@ -4,11 +4,6 @@
 
 export const FRANCHISE_METRICS = [
   {
-    value: "30-45",
-    unit: "pedidos/día",
-    label: "Local propio en Córdoba",
-  },
-  {
     value: "$34.000 - $35.000",
     unit: "",
     label: "Ticket promedio",
@@ -17,11 +12,6 @@ export const FRANCHISE_METRICS = [
     value: "35-40%",
     unit: "",
     label: "Margen bruto estimado",
-  },
-  {
-    value: "12-18",
-    unit: "meses",
-    label: "Recupero estimado (escenario base)",
   },
 ] as const;
 
@@ -67,39 +57,6 @@ export const FRANCHISE_INVESTMENT = {
     "El royalty mensual se define individualmente según el formato y la plaza. El dossier completo, con contrato y proyecciones, se comparte en la evaluación.",
 } as const;
 
-export const FRANCHISE_ROI_SCENARIOS = [
-  {
-    id: "conservador",
-    label: "Conservador",
-    highlight: false,
-    pedidos: "20-25",
-    ticketPromedio: "$34.000",
-    facturacionMensual: "$20.400.000 - $25.500.000",
-    margenNeto: "10-12%",
-    recupero: "18-24 meses",
-  },
-  {
-    id: "base",
-    label: "Base",
-    highlight: true,
-    pedidos: "30-40",
-    ticketPromedio: "$34.500",
-    facturacionMensual: "$31.000.000 - $41.400.000",
-    margenNeto: "12-15%",
-    recupero: "12-18 meses",
-  },
-  {
-    id: "optimista",
-    label: "Optimista",
-    highlight: false,
-    pedidos: "45-60",
-    ticketPromedio: "$35.000",
-    facturacionMensual: "$47.250.000 - $63.000.000",
-    margenNeto: "15-18%",
-    recupero: "10-12 meses",
-  },
-] as const;
-
 export const FRANCHISE_PROCESS_STEPS = [
   {
     step: "01",
@@ -134,8 +91,7 @@ export const FRANCHISE_PROCESS_STEPS = [
 ] as const;
 
 export const FRANCHISE_TRUST = {
-  openingSince: "[AÑO_DE_APERTURA]", // Reemplazar por el año de apertura real (ej: "2022")
-  totalOrders: "+10.000", // Estimado. Ajustar al número histórico real si es mayor.
+  monthlyOrders: "2.571 pedidos en noviembre de 2026",
   responseTime: "24–48 hs",
 } as const;
 

@@ -2,7 +2,7 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
-import { CONTACT } from "src/lib/config";
+import BranchPicker from "./BranchPicker";
 
 export type StoryStep = {
   id: string;
@@ -59,14 +59,13 @@ export default function Story({
               Un recorrido por los hitos, sabores y decisiones que nos trajeron
               hasta acá.
             </p>
-            <a
-              href={CONTACT.pedisyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <BranchPicker
+              action="menu"
+              align="start"
+              wrapperClassName="block w-fit"
               className="btn-primary mt-4 px-5 py-2 text-sm"
-            >
-              Hacer un pedido →
-            </a>
+              label="Hacer un pedido →"
+            />
           </div>
         </div>
 
