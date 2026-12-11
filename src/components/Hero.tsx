@@ -3,8 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import OverlapCollage from "./OverlapCollage";
 import Image from "next/image";
-import { CONTACT } from "src/lib/config";
-import WaBranchPicker from "./WaBranchPicker";
+import BranchPicker from "./BranchPicker";
 
 // Lista de imágenes del collage — muestra representativa (~40 fotos)
 const IMAGES = [
@@ -106,16 +105,14 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
-          <a
-            href={CONTACT.pedisyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <BranchPicker
+            action="menu"
             className="btn-primary px-7 py-3 text-sm"
+            label="Ver carta"
             style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.25)" }}
-          >
-            Ver carta
-          </a>
-          <WaBranchPicker
+          />
+          <BranchPicker
+            action="whatsapp"
             className="btn-wa px-7 py-3 text-sm shadow-lg"
             label="Pedir por WhatsApp"
             style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.25)" }}
@@ -130,7 +127,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-5 text-xs text-white/50 tracking-wide"
         >
-          2 sucursales · Desde 2023 · Córdoba
+          2 sucursales · Nueva Córdoba y Alta Gracia
         </motion.p>
       </div>
 

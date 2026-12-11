@@ -1,11 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { BRANCHES } from "src/lib/config";
-
-const HOURS = [
-  "Lun–Vie · 11:30–14:30 / 18:00–23:00",
-  "Sáb–Dom · 19:00–23:59",
-];
+import { BRANCHES, branchAddress, formatShifts } from "src/lib/config";
 
 export default function Location() {
   return (
@@ -26,7 +21,7 @@ export default function Location() {
           >
             <iframe
               title="Ubicación Nõva Sushi Nueva Córdoba"
-              src={BRANCHES[0].mapsEmbed}
+              src={BRANCHES[0].mapsEmbed ?? undefined}
               width="100%"
               height="100%"
               className="w-full aspect-video"
@@ -52,14 +47,6 @@ export default function Location() {
               </p>
             </div>
 
-            {/* Horarios (compartidos) */}
-            <div>
-              <h4 className="font-medium mb-1">Horarios</h4>
-              {HOURS.map((h) => (
-                <p key={h} className="text-white/70 text-sm">{h}</p>
-              ))}
-            </div>
-
             {/* Sucursales */}
             <div className="space-y-4">
               {BRANCHES.map((b) => (
@@ -68,21 +55,41 @@ export default function Location() {
                   className="rounded-xl bg-white/5 ring-1 ring-white/10 p-4 space-y-2"
                 >
                   <h3 className="font-semibold">{b.name}</h3>
-                  <p className="text-white/70 text-sm">{b.address}</p>
+                  <p className="text-white/70 text-sm">{branchAddress(b)}</p>
                   <a
-                    href={`tel:+${b.tel}`}
+                    href={`tel:+${b.whatsapp}`}
                     className="text-white/70 text-sm hover:text-white transition block"
                   >
                     {b.phone}
                   </a>
-                  <a
-                    href={b.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary inline-block px-4 py-1.5 text-xs"
-                  >
-                    Ver en Google Maps →
-                  </a>
+                  <dl className="text-sm text-white/70">
+                    {b.hours.map((h) => (
+                      <div key={h.label} className="flex flex-wrap justify-between gap-x-2">
+                        <dt>{h.label}</dt>
+                        <dd className="ml-auto">{formatShifts(h)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={b.menuUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver la carta de ${b.name}`}
+                      className="btn-primary px-4 py-1.5 text-xs"
+                    >
+                      Ver la carta →
+                    </a>
+                    <a
+                      href={b.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver ${b.name} en Google Maps`}
+                      className="btn-outline px-4 py-1.5 text-xs"
+                    >
+                      Ver en Google Maps →
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>

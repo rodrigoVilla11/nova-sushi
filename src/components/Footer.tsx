@@ -1,28 +1,54 @@
-import { BRANCHES, CONTACT } from "src/lib/config";
+import Link from "next/link";
+import { BRANCHES, CONTACT, branchAddress, formatShifts } from "src/lib/config";
+
+const linkClass = "hover:text-white transition";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-black border-t border-white/10 py-10 px-6">
-      <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-white/60">
-        {/* Marca */}
-        <div className="space-y-2">
-          <p className="font-semibold text-white text-base tracking-wide">Nõva Sushi</p>
-          {BRANCHES.map((b) => (
-            <p key={b.name}>{b.name} · {b.address}</p>
-          ))}
-          <p>Lun–Vie 11:30–14:30 / 18:00–23:00</p>
-          <p>Sáb–Dom 19:00–23:59</p>
-        </div>
+      <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-white/60">
+        {/* Sucursales */}
+        {BRANCHES.map((b) => (
+          <div key={b.name} className="space-y-2">
+            <p className="font-semibold text-white text-base tracking-wide">
+              Nõva Sushi {b.name}
+            </p>
+            <a
+              href={b.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${linkClass} block`}
+            >
+              {branchAddress(b)}
+            </a>
+            <a
+              href={`https://wa.me/${b.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${linkClass} block`}
+            >
+              WhatsApp {b.phone}
+            </a>
+            <dl>
+              {b.hours.map((h) => (
+                <div key={h.label} className="mt-1">
+                  <dt className="inline">{h.label}: </dt>
+                  <dd className="inline">{formatShifts(h)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
 
         {/* Links */}
         <nav aria-label="Navegación del sitio">
           <ul className="space-y-2">
-            <li><a href="#menu" className="hover:text-white transition">Carta</a></li>
-            <li><a href="#story" className="hover:text-white transition">Nuestra historia</a></li>
-            <li><a href="#location" className="hover:text-white transition">Ubicación</a></li>
-            <li><a href="/franquicias" className="hover:text-white transition">Franquicias</a></li>
+            <li><Link href="/#menu" className={linkClass}>Carta</Link></li>
+            <li><Link href="/#story" className={linkClass}>Nuestra historia</Link></li>
+            <li><Link href="/#location" className={linkClass}>Ubicación</Link></li>
+            <li><Link href="/franquicias" className={linkClass}>Franquicias</Link></li>
           </ul>
         </nav>
 
@@ -30,26 +56,15 @@ export default function Footer() {
         <div className="space-y-2">
           <p className="font-medium text-white/80">Contacto</p>
           <a
-            href={`https://wa.me/${CONTACT.whatsapp}`}
+            href={CONTACT.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition block"
+            className={`${linkClass} block`}
           >
-            WhatsApp pedidos
+            Instagram {CONTACT.instagramHandle}
           </a>
-          <a
-            href={`mailto:${CONTACT.email}`}
-            className="hover:text-white transition block"
-          >
+          <a href={`mailto:${CONTACT.email}`} className={`${linkClass} block`}>
             {CONTACT.email}
-          </a>
-          <a
-            href={CONTACT.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition block"
-          >
-            Ver en Google Maps
           </a>
         </div>
       </div>

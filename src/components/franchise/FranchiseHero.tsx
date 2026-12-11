@@ -74,7 +74,7 @@ export default function FranchiseHero() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/60"
         >
-          <span>✓ Local propio en operación</span>
+          <span>✓ Dos locales en operación</span>
           <span>✓ Soporte desde el día 1</span>
           <span>✓ Proceso transparente</span>
         </motion.div>

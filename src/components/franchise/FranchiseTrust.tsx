@@ -4,19 +4,14 @@ import { FRANCHISE_TRUST } from "src/data/franchise-data";
 
 const SIGNALS = [
   {
-    icon: "📅",
-    label: "En operación desde",
-    value: FRANCHISE_TRUST.openingSince,
-  },
-  {
     icon: "🧾",
-    label: "Pedidos procesados",
-    value: `${FRANCHISE_TRUST.totalOrders}+`,
+    label: "Entre las dos sucursales",
+    value: FRANCHISE_TRUST.monthlyOrders,
   },
   {
     icon: "📍",
-    label: "Local propio",
-    value: "Podés venir a verlo funcionar",
+    label: "Dos locales",
+    value: "Podés venir a verlos funcionar",
   },
   {
     icon: "💬",
@@ -41,12 +36,12 @@ export default function FranchiseTrust() {
           </span>
           <h2 className="text-3xl md:text-4xl font-bold">Una marca construida con operación real</h2>
           <p className="mt-4 text-white/60 max-w-lg mx-auto">
-            No somos una idea. Somos un local que funciona todos los días.
+            No somos una idea. Somos dos locales que funcionan todos los días.
           </p>
         </motion.div>
 
         {/* Trust signals */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
           {SIGNALS.map((s, i) => (
             <motion.div
               key={s.label}
@@ -63,7 +58,7 @@ export default function FranchiseTrust() {
           ))}
         </div>
 
-        {/* "Primer local" message (sin franquiciados activos) */}
+        {/* Invitación (sin franquiciados activos) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +67,7 @@ export default function FranchiseTrust() {
           className="rounded-2xl bg-brand-accent/5 ring-1 ring-brand-accent/20 p-8 text-center"
         >
           <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
-            Somos el primer local.{" "}
+            Ya somos dos locales.{" "}
             <span className="text-brand-accent font-semibold">El próximo puede ser el tuyo.</span>
           </p>
           <p className="mt-3 text-sm text-white/60">
