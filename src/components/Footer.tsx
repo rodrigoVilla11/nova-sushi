@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-black border-t border-white/10 py-10 px-6">
-      <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-white/60">
+      <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm text-white/60">
         {/* Sucursales */}
         {BRANCHES.map((b) => (
           <div key={b.name} className="space-y-2">

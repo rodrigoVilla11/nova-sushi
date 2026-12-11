@@ -38,9 +38,9 @@ export const STEPS: StoryStep[] = [
   {
     id: "presente",
     label: "Hoy",
-    title: "Presente: dos sucursales",
+    title: "Presente: tres sucursales",
     text:
-      "Dos locales, en Nueva Córdoba y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
+      "Tres locales, en Nueva Córdoba, en el Centro y en Alta Gracia, presencia online fuerte y virales gracias a la Sushi Burger y el Sushi Dog.",
     media: { type: "image", src: "/nova-sushi.png", alt: "Local y productos virales" },
   },
   {

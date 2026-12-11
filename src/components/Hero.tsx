@@ -127,7 +127,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-5 text-xs text-white/50 tracking-wide"
         >
-          2 sucursales · Nueva Córdoba y Alta Gracia
+          3 sucursales · Nueva Córdoba, Centro y Alta Gracia
         </motion.p>
       </div>
 
