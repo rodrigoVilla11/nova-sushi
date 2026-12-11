@@ -6,37 +6,46 @@ import Footer from "src/components/Footer";
 const SITE_URL = CONTACT.siteUrl;
 
 export const metadata: Metadata = {
-  title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
+  title: "Nõva Sushi | Sushi Dog y Sushi Burger en Córdoba",
   description:
-    "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
+    "Sushi Dog, Sushi Burger y rolls hechos en el día. Delivery y take away en Nueva Córdoba, Centro y Alta Gracia: pedí online o por WhatsApp.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
+    title: "Nõva Sushi | Sushi Dog y Sushi Burger en Córdoba",
     description:
-      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
+      "Sushi Dog, Sushi Burger y rolls hechos en el día. Delivery y take away en Nueva Córdoba, Centro y Alta Gracia: pedí online o por WhatsApp.",
     type: "website",
     url: SITE_URL,
     locale: "es_AR",
     images: [
       {
-        url: "/hero/logo.png",
-        width: 300,
-        height: 200,
-        alt: "Nõva Sushi",
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sushi Dog de Nõva Sushi, con el logo y las tres sucursales",
       },
     ],
   },
   twitter: {
-    card: "summary",
-    title: "NÕVA SUSHI | Sushi en Córdoba",
+    card: "summary_large_image",
+    title: "Nõva Sushi | Sushi Dog y Sushi Burger en Córdoba",
     description:
-      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
-    images: ["/hero/logo.png"],
+      "Sushi Dog, Sushi Burger y rolls hechos en el día. Delivery y take away en Nueva Córdoba, Centro y Alta Gracia: pedí online o por WhatsApp.",
+    images: ["/og.jpg"],
   },
   alternates: {
     canonical: SITE_URL,
   },
 };
+
+const tel = (phone: string) => `+${phone.replace(/\D/g, "")}`;
+const postal = (b: (typeof BRANCHES)[number]) => ({
+  "@type": "PostalAddress",
+  streetAddress: b.street,
+  addressLocality: b.locality,
+  addressRegion: "Córdoba",
+  addressCountry: "AR",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -46,18 +55,18 @@ const jsonLd = {
   email: CONTACT.email,
   servesCuisine: ["Sushi", "Japonesa", "Fusión"],
   priceRange: "$$",
-  image: `${SITE_URL}/hero/logo.png`,
+  image: `${SITE_URL}/og.jpg`,
+  logo: `${SITE_URL}/hero/logo.png`,
+  sameAs: [CONTACT.instagramUrl],
+  telephone: tel(BRANCHES[0].phone),
+  address: postal(BRANCHES[0]),
   hasBranch: BRANCHES.map((b) => ({
     "@type": "Restaurant",
     name: `Nõva Sushi — ${b.name}`,
-    telephone: b.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: b.street,
-      addressLocality: b.locality,
-      addressRegion: "Córdoba",
-      addressCountry: "AR",
-    },
+    telephone: tel(b.phone),
+    hasMenu: b.menuUrl,
+    servesCuisine: ["Sushi"],
+    address: postal(b),
     openingHoursSpecification: b.hours.filter((h) => h.days.length > 0).flatMap((h) =>
       h.shifts.map((s) => ({
         "@type": "OpeningHoursSpecification",
@@ -71,11 +80,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body>

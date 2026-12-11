@@ -7,7 +7,7 @@ export default function Location() {
     <section
       id="ubicacion"
       className="relative py-20 md:py-28 bg-black bg-no-repeat bg-cover bg-center"
-      style={{ backgroundImage: "url('/hero/fondo3.png')" }}
+      style={{ backgroundImage: "url('/hero/fondo3.webp')" }}
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">

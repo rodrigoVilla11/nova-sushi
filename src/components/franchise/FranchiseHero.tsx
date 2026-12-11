@@ -6,7 +6,7 @@ export default function FranchiseHero() {
   return (
     <section
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-black"
-      style={{ backgroundImage: "url('/hero/fondo3.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+      style={{ backgroundImage: "url('/hero/fondo3.webp')", backgroundSize: "cover", backgroundPosition: "center" }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/65" />
