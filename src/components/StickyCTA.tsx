@@ -5,7 +5,7 @@ import BranchPicker from "./BranchPicker";
 /**
  * Aparece al pasar la portada.
  * Celular: barra fija abajo con "Pedir online" y "WhatsApp" (el pie deja espacio para que no tape nada).
- * Pantallas grandes: solo el botón de WhatsApp, en la esquina.
+ * Desde 768 px no se muestra: la barra de arriba (SiteHeader) tiene los dos botones.
  */
 export default function StickyCTA() {
   const [show, setShow] = useState(false);
@@ -38,15 +38,6 @@ export default function StickyCTA() {
           wrapperClassName="flex-1"
           className="btn-wa w-full justify-center px-4 py-3 text-sm"
           label="WhatsApp"
-        />
-      </div>
-      <div className={`fixed bottom-6 right-6 z-40 hidden transition duration-300 motion-reduce:transition-none md:block ${hidden}`}>
-        <BranchPicker
-          action="whatsapp"
-          align="end"
-          className="btn-wa px-5 py-3 shadow-xl"
-          label="WhatsApp"
-          iconSize={20}
         />
       </div>
     </>

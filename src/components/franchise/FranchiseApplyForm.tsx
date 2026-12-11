@@ -267,7 +267,7 @@ export default function FranchiseApplyForm() {
                 className="mt-0.5 h-5 w-5 shrink-0 rounded border-white/20 bg-white/10 accent-brand-accent"
               />
               <span>
-                Acepto ser contactadx por WhatsApp o email con fines comerciales.
+                Acepto que me contacten por WhatsApp o email por esta consulta.
               </span>
             </label>
 

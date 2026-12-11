@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import { BRANCHES, branchAddress, formatShifts } from "src/lib/config";
 
 export default function Location() {
@@ -10,91 +8,75 @@ export default function Location() {
       style={{ backgroundImage: "url('/hero/fondo3.webp')" }}
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {/* Mapa — Nueva Córdoba */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="overflow-hidden rounded-2xl ring-1 ring-white/10"
-          >
-            <iframe
-              title="Ubicación Nõva Sushi Nueva Córdoba"
-              src={BRANCHES[0].mapsEmbed ?? undefined}
-              width="100%"
-              height="100%"
-              className="w-full aspect-video"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </motion.div>
-
-          {/* Info — sucursales */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="flex flex-col justify-center space-y-5 bg-black rounded-2xl ring-1 ring-white/10 p-5 md:p-6"
-          >
-            <div>
-              <h2 className="text-3xl md:text-4xl font-semibold mb-2">Nuestros locales</h2>
-              <p className="text-white/70">
-                Te esperamos en cualquiera de nuestras 3 sucursales.
-              </p>
-            </div>
-
-            {/* Sucursales */}
-            <div className="space-y-4">
-              {BRANCHES.map((b) => (
-                <div
-                  key={b.name}
-                  className="rounded-xl bg-white/5 ring-1 ring-white/10 p-4 space-y-2"
-                >
-                  <h3 className="font-semibold">{b.name}</h3>
-                  <p className="text-white/70 text-sm">{branchAddress(b)}</p>
-                  <a
-                    href={`tel:+${b.whatsapp}`}
-                    className="text-white/70 text-sm hover:text-white transition block"
-                  >
-                    {b.phone}
-                  </a>
-                  <dl className="text-sm text-white/70">
-                    {b.hours.map((h) => (
-                      <div key={h.label} className="flex flex-wrap justify-between gap-x-2">
-                        <dt>{h.label}</dt>
-                        <dd className="ml-auto">{formatShifts(h)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <a
-                      href={b.menuUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ver la carta de ${b.name}`}
-                      className="btn-primary px-4 py-1.5 text-xs"
-                    >
-                      Ver la carta →
-                    </a>
-                    <a
-                      href={b.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ver ${b.name} en Google Maps`}
-                      className="btn-outline px-4 py-1.5 text-xs"
-                    >
-                      Ver en Google Maps →
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+        <div className="mb-10 max-w-2xl">
+          <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs tracking-wider">
+            Locales
+          </span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-semibold">Tres locales para pedir o retirar</h2>
+          <p className="mt-2 text-white/70">
+            Delivery y take away en Nueva Córdoba, Centro y Alta Gracia.
+          </p>
         </div>
+
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {BRANCHES.map((b) => (
+            <li
+              key={b.name}
+              className="flex flex-col overflow-hidden rounded-2xl bg-neutral-950 ring-1 ring-white/10"
+            >
+              <iframe
+                title={`Mapa de Nõva Sushi ${b.name}`}
+                src={b.mapsEmbed}
+                className="hidden aspect-[4/3] w-full bg-neutral-900 md:block"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="flex flex-1 flex-col gap-3 p-5">
+                <div>
+                  <h3 className="text-lg font-semibold">{b.name}</h3>
+                  <p className="text-sm text-white/70">{branchAddress(b)}</p>
+                  <a
+                    href={`https://wa.me/${b.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-white/70 hover:text-white transition"
+                  >
+                    WhatsApp {b.phone}
+                  </a>
+                </div>
+                <dl className="text-sm text-white/70">
+                  {b.hours.map((h) => (
+                    <div key={h.label} className="flex flex-wrap justify-between gap-x-2 py-0.5">
+                      <dt>{h.label}</dt>
+                      <dd className="ml-auto text-white/85">{formatShifts(h)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                  <a
+                    href={b.menuUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ver la carta de ${b.name}`}
+                    className="btn-primary px-4 py-2 text-sm"
+                  >
+                    Ver la carta →
+                  </a>
+                  <a
+                    href={b.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Cómo llegar a ${b.name}`}
+                    className="btn-outline px-4 py-2 text-sm"
+                  >
+                    Cómo llegar
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Colores de marca: bg-brand-*, text-brand-*, etc. */
+@theme {
+  --color-brand-bg: #0b0b0c;
+  --color-brand-text: #f5f3ef;
+  --color-brand-accent: #c59e62;
+  --color-brand-cta: #e8e0cf;
+}
+
 /* tus estilos propios debajo (opcional) */
 :root {
   color-scheme: dark;
@@ -7,6 +15,12 @@
 html,
 body {
   height: 100%;
+}
+/* Los links a secciones no quedan tapados por la barra de arriba */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
 }
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter,
