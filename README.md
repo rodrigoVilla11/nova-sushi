@@ -1,6 +1,6 @@
 # Nõva Sushi
 
-Marketing site and franchise-lead funnel for Nõva Sushi, a two-location sushi brand in Córdoba, Argentina. Live at [nova-sushi.com](https://nova-sushi.com).
+Marketing site and franchise-lead funnel for Nõva Sushi, a three-location sushi brand in Córdoba, Argentina. Live at [nova-sushi.com](https://nova-sushi.com).
 
 ## Context
 
@@ -13,11 +13,11 @@ One constraint shaped the whole design: nobody at the business is going to opera
 ## Features
 
 - Home page (`/`): hero with a rotating photo collage, menu browser, brand timeline, franchise call-to-action, and a locations block with per-branch hours, menu and phone links and a Google Maps embed.
-- Branch-aware ordering. Every "order" button opens a two-branch picker and deep-links to that branch's online menu or WhatsApp number (with a prefilled message). A floating button keeps this reachable from anywhere on the page.
+- Branch-aware ordering. Every "order" button opens a branch picker and deep-links to that branch's online menu or WhatsApp number (with a prefilled message). A floating button keeps this reachable from anywhere on the page.
 - Menu browser over 87 dishes in 14 categories: category tabs, debounced free-text search over name, description and tags, a result cap with "showing 12 of N", and a detail modal with a per-dish WhatsApp link.
 - Franchise page (`/franquicias`): concept, differentiators, operating metrics, two store formats, investment breakdown (what is and isn't included), a five-step process, a trust block and the application form.
 - Application form without a server: client-side validation, a structured message built from the fields, delivery via WhatsApp or email, and a visible fallback link if the browser blocks the popup.
-- Search-engine and share metadata: `Restaurant` JSON-LD with both branches and opening hours, `FAQPage` and `BreadcrumbList` on the franchise page, Open Graph and Twitter cards, canonical URLs, `robots.txt` and `sitemap.xml`.
+- Search-engine and share metadata: `Restaurant` JSON-LD with every branch and opening hours, `FAQPage` and `BreadcrumbList` on the franchise page, Open Graph and Twitter cards, canonical URLs, `robots.txt` and `sitemap.xml`.
 - Reduced-motion and keyboard support: the collage stops rotating and timeline videos don't autoplay under `prefers-reduced-motion`; the dish modal traps focus and closes on Escape; tabs, navigation dots and the branch picker carry ARIA state.
 
 ## Architecture
@@ -84,7 +84,7 @@ flowchart LR
 
 **Solution.** The application form (`FranchiseApplyForm.tsx`) validates on the client (name, phone with at least 8 digits, city, capital range, consent), serializes the fields into a fixed-format message, and opens either `wa.me/<franchise number>?text=...` or `mailto:?subject=&body=`. `window.open` returns `null` when a popup blocker intervenes; in that case the composed link is rendered as a visible anchor with a "tap here to send" message, so the lead is never silently dropped. Orders follow the same pattern with `BranchPicker`: one component, used in every order button, that routes to the online menu or the WhatsApp number of the branch the customer picks. All numbers, addresses and URLs live in `src/lib/config.ts`, so a phone-number change is a one-line edit.
 
-**Trade-off.** There is no server-side record of applications, no deduplication and no analytics on submissions; the lead exists only if the visitor completes the send in WhatsApp or their mail client. For a two-location business that answers leads within a day this is acceptable. If volume grows, the first addition would be a route handler that stores the application before the redirect.
+**Trade-off.** There is no server-side record of applications, no deduplication and no analytics on submissions; the lead exists only if the visitor completes the send in WhatsApp or their mail client. For a three-location business that answers leads within a day this is acceptable. If volume grows, the first addition would be a route handler that stores the application before the redirect.
 
 ### 2. The menu is a committed Pedisy export, normalized at module load
 
@@ -104,7 +104,7 @@ flowchart LR
 
 ### 4. Structured data generated from the same arrays that render the UI
 
-**Problem.** A local business with two branches needs search engines to understand both locations, their hours and the franchise FAQ, and that data must not drift from what the page shows.
+**Problem.** A local business with three branches needs search engines to understand every location, their hours and the franchise FAQ, and that data must not drift from what the page shows.
 
 **Solution.** `layout.tsx` emits a `Restaurant` JSON-LD node with `hasBranch` containing one `Restaurant` per branch, each with its own `PostalAddress` and `OpeningHoursSpecification`, mapped from `BRANCHES` in `config.ts`. `franquicias/page.tsx` emits a `@graph` with `BreadcrumbList` and a `FAQPage` whose questions are mapped from `FRANCHISE_PROCESS_STEPS`, the same array that renders the process section. `metadataBase` and per-page `alternates.canonical` come from `CONTACT.siteUrl`; `robots.ts` and `sitemap.ts` are route handlers rather than static files.
 
@@ -148,5 +148,5 @@ Known gaps, in the order I would fix them:
 - Dead code: `src/components/Franchise.tsx` (an earlier version of the franchise section) and `SpotifyBlock.tsx` / `SpotifyEmbed.tsx` are not imported anywhere.
 - `public/` holds 178 full-resolution photos (about 325 MB in git); the hero references 41 of them. Unused ones should be removed and the rest pre-sized or moved out of the repo.
 - Duplicate tooling files: two lockfiles and two PostCSS configs (`postcss.config.mjs`, `postcss.config.ts`); the `@/components/*` path alias in `tsconfig.json` points at a directory that doesn't exist (imports use `src/...` via `baseUrl`).
-- The Alta Gracia branch has `mapsEmbed: null`, so only the first branch gets an embedded map.
+- The Centro and Alta Gracia branches have `mapsEmbed: null`, so only the first branch gets an embedded map.
 - No automated tests and no CI; linting is the only check.

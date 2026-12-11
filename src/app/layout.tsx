@@ -8,12 +8,12 @@ const SITE_URL = CONTACT.siteUrl;
 export const metadata: Metadata = {
   title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
   description:
-    "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 2 locales.",
+    "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "NÕVA SUSHI | El mejor Sushi de Córdoba",
     description:
-      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 2 locales.",
+      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
     type: "website",
     url: SITE_URL,
     locale: "es_AR",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "NÕVA SUSHI | Sushi en Córdoba",
     description:
-      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 2 locales.",
+      "Sushidog, sushi burgers y rolls artesanales en Córdoba. Pedí online o visitanos en cualquiera de nuestros 3 locales.",
     images: ["/hero/logo.png"],
   },
   alternates: {
@@ -58,7 +58,7 @@ const jsonLd = {
       addressRegion: "Córdoba",
       addressCountry: "AR",
     },
-    openingHoursSpecification: b.hours.flatMap((h) =>
+    openingHoursSpecification: b.hours.filter((h) => h.days.length > 0).flatMap((h) =>
       h.shifts.map((s) => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: h.days,

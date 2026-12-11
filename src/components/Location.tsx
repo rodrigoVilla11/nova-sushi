@@ -32,7 +32,7 @@ export default function Location() {
             ></iframe>
           </motion.div>
 
-          {/* Info — 2 sucursales */}
+          {/* Info — sucursales */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export default function Location() {
             <div>
               <h2 className="text-3xl md:text-4xl font-semibold mb-2">Nuestros locales</h2>
               <p className="text-white/70">
-                Te esperamos en cualquiera de nuestras 2 sucursales.
+                Te esperamos en cualquiera de nuestras 3 sucursales.
               </p>
             </div>
 

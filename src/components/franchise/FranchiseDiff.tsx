@@ -26,7 +26,7 @@ const DIFFS = [
   {
     icon: "📊",
     title: "Demanda comprobada",
-    desc: `${FRANCHISE_TRUST.monthlyOrders}, entre las dos sucursales. No es una idea — es un modelo que ya funciona y tiene historia.`,
+    desc: `${FRANCHISE_TRUST.monthlyOrders}, entre Nueva Córdoba y Alta Gracia. No es una idea — es un modelo que ya funciona y tiene historia.`,
   },
   {
     icon: "🤝",
