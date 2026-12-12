@@ -102,14 +102,17 @@ export function parseBusinessHours(raw: unknown): OpeningHours[] | null {
   return [...groups.values()].map((g) => ({ label: daysLabel(g.days), days: g.days, shifts: g.shifts }));
 }
 
-/** Aviso del próximo horario especial, o null. */
-export function parseNotice(raw: unknown): HoursNotice | null {
+/** Aviso del próximo horario especial, o null. `today` ("YYYY-MM-DD", hora de Argentina) descarta fechas pasadas. */
+export function parseNotice(raw: unknown, today?: string): HoursNotice | null {
   if (!raw || typeof raw !== "object") return null;
   const n = raw as RawDay & { date?: unknown; name?: unknown };
   const m = typeof n.date === "string" ? YMD.exec(n.date) : null;
   if (!m) return null;
-  const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
-  if (Number.isNaN(date.getTime())) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d, 12));
+  // Date.UTC corrige fechas imposibles (31/2 pasa a 3/3): si cambió, la fecha no existe
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return null;
+  if (today && (n.date as string) < today) return null;
   const shifts = shiftsOf(n);
   if (shifts === null) return null;
   const name = typeof n.name === "string" ? n.name.trim().slice(0, 60) : "";
