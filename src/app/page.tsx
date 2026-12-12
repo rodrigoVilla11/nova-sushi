@@ -8,12 +8,13 @@ import StickyCTA from "src/components/StickyCTA";
 import Story from "src/components/Story";
 import { STEPS } from "src/data/steps";
 import { fromPrice, getMenus } from "src/lib/menu";
+import { getBranchHours } from "src/lib/branchHours";
 
 // La carta se renueva cada 10 minutos (MENU_REVALIDATE_SECONDS en src/lib/menu.ts)
 export const revalidate = 600;
 
 export default async function Page() {
-  const menus = await getMenus();
+  const [menus, branchHours] = await Promise.all([getMenus(), getBranchHours()]);
 
   return (
     <main className="relative">
@@ -27,7 +28,7 @@ export default async function Page() {
         burgerFrom={fromPrice(menus, /BURGER/i)}
       />
       <MenuShowcase menus={menus} />
-      <section id="location" className="section"><Location /></section>
+      <section id="location" className="section"><Location branches={branchHours} /></section>
       <Story title="Nuestra historia" kicker="Nõva Sushi" steps={STEPS} />
       <HomeFranchiseCTA />
     </main>

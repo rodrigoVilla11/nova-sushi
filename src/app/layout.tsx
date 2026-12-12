@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { BRANCHES, CONTACT } from "src/lib/config";
 import Footer from "src/components/Footer";
+import { getBranchHours, type BranchHours } from "src/lib/branchHours";
 
 const SITE_URL = CONTACT.siteUrl;
 
@@ -47,7 +48,7 @@ const postal = (b: (typeof BRANCHES)[number]) => ({
   addressCountry: "AR",
 });
 
-const jsonLd = {
+const jsonLdFor = (branches: BranchHours[]) => ({
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: "Nõva Sushi",
@@ -60,14 +61,14 @@ const jsonLd = {
   sameAs: [CONTACT.instagramUrl],
   telephone: tel(BRANCHES[0].phone),
   address: postal(BRANCHES[0]),
-  hasBranch: BRANCHES.map((b) => ({
+  hasBranch: branches.map(({ branch: b, hours, notice }) => ({
     "@type": "Restaurant",
     name: `Nõva Sushi — ${b.name}`,
     telephone: tel(b.phone),
     hasMenu: b.menuUrl,
     servesCuisine: ["Sushi"],
     address: postal(b),
-    openingHoursSpecification: b.hours.filter((h) => h.days.length > 0).flatMap((h) =>
+    openingHoursSpecification: hours.filter((h) => h.days.length > 0).flatMap((h) =>
       h.shifts.map((s) => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: h.days,
@@ -75,10 +76,22 @@ const jsonLd = {
         closes: s.closes,
       }))
     ),
+    // Feriado o evento cargado en Gourmetify (cerrado: 00:00 a 00:00, como pide schema.org)
+    ...(notice && {
+      specialOpeningHoursSpecification: (notice.isClosed ? [{ opens: "00:00", closes: "00:00" }] : notice.shifts).map((s) => ({
+        "@type": "OpeningHoursSpecification",
+        validFrom: notice.date,
+        validThrough: notice.date,
+        opens: s.opens,
+        closes: s.closes,
+      })),
+    }),
   })),
-};
+});
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const branches = await getBranchHours();
+  const jsonLd = jsonLdFor(branches);
   return (
     <html lang="es-AR">
       <head>
@@ -89,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <Footer />
+        <Footer branches={branches} />
       </body>
     </html>
   );

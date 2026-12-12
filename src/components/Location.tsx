@@ -1,6 +1,8 @@
-import { BRANCHES, branchAddress, formatShifts } from "src/lib/config";
+import { branchAddress } from "src/lib/config";
+import type { BranchHours } from "src/lib/branchHours";
+import { formatShiftList } from "src/lib/hours";
 
-export default function Location() {
+export default function Location({ branches }: { branches: BranchHours[] }) {
   return (
     <section
       id="ubicacion"
@@ -21,7 +23,7 @@ export default function Location() {
         </div>
 
         <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {BRANCHES.map((b) => (
+          {branches.map(({ branch: b, hours, notice }) => (
             <li
               key={b.name}
               className="flex flex-col overflow-hidden rounded-2xl bg-neutral-950 ring-1 ring-white/10"
@@ -47,11 +49,16 @@ export default function Location() {
                     WhatsApp {b.phone}
                   </a>
                 </div>
+                {notice && (
+                  <p className="rounded-lg bg-brand-accent/15 px-3 py-2 text-sm text-brand-accent">
+                    {notice.label}: {notice.isClosed ? "cerrado" : formatShiftList(notice.shifts)}
+                  </p>
+                )}
                 <dl className="text-sm text-white/70">
-                  {b.hours.map((h) => (
+                  {hours.map((h) => (
                     <div key={h.label} className="flex flex-wrap justify-between gap-x-2 py-0.5">
                       <dt>{h.label}</dt>
-                      <dd className="ml-auto text-white/85">{formatShifts(h)}</dd>
+                      <dd className="ml-auto text-white/85">{formatShiftList(h.shifts)}</dd>
                     </div>
                   ))}
                 </dl>

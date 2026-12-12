@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BRANCHES, CONTACT, branchAddress, formatShifts } from "src/lib/config";
+import { CONTACT, branchAddress } from "src/lib/config";
+import type { BranchHours } from "src/lib/branchHours";
+import { formatShiftList } from "src/lib/hours";
 
 const linkClass = "hover:text-white transition";
 
-export default function Footer() {
+export default function Footer({ branches }: { branches: BranchHours[] }) {
   const year = new Date().getFullYear();
 
   return (
@@ -25,7 +27,7 @@ export default function Footer() {
         </div>
 
         {/* Sucursales */}
-        {BRANCHES.map((b) => (
+        {branches.map(({ branch: b, hours }) => (
           <div key={b.name} className="space-y-2">
             <p className="text-base font-semibold text-white">{b.name}</p>
             <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} block`}>
@@ -35,10 +37,10 @@ export default function Footer() {
               WhatsApp {b.phone}
             </a>
             <dl className="pt-1">
-              {b.hours.map((h) => (
+              {hours.map((h) => (
                 <div key={h.label} className="mt-0.5">
                   <dt className="inline">{h.label}: </dt>
-                  <dd className="inline">{formatShifts(h)}</dd>
+                  <dd className="inline">{formatShiftList(h.shifts)}</dd>
                 </div>
               ))}
             </dl>
