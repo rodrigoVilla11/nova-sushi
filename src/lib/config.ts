@@ -7,7 +7,7 @@ export const CONTACT = {
 } as const;
 
 // Nombres de día como los pide schema.org (datos para Google)
-type Day =
+export type Day =
   | "Monday"
   | "Tuesday"
   | "Wednesday"
@@ -32,6 +32,7 @@ export type Branch = {
   mapsUrl: string;
   /** Mapa embebido de Google Maps (sin clave). */
   mapsEmbed: string;
+  /** Respaldo: se usa si Gourmetify no responde o la sucursal no tiene horario cargado. */
   hours: readonly OpeningHours[];
 };
 
@@ -64,10 +65,9 @@ const CORDOBA_HOURS: readonly OpeningHours[] = [
   },
 ];
 
-// Única fuente de teléfonos, direcciones y horarios: la usan el pie, Ubicación,
+// Única fuente de teléfonos y direcciones: la usan el pie, Ubicación,
 // los selectores de sucursal y los datos para Google.
-// Tienen que coincidir con la carta de cada sucursal en Gourmetify: si cambian
-// en un lado, hay que cambiarlos en el otro.
+// Los horarios se leen de Gourmetify (src/lib/branchHours.ts); los de acá son el respaldo.
 export const BRANCHES: readonly Branch[] = [
   {
     name: "Nueva Córdoba",
@@ -133,5 +133,3 @@ export const BRANCHES: readonly Branch[] = [
 
 export const branchAddress = (b: Branch) => `${b.street}, ${b.locality}`;
 
-export const formatShifts = (h: OpeningHours) =>
-  h.shifts.map((s) => `${s.opens}–${s.closes}`).join(" / ");

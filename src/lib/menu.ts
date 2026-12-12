@@ -75,13 +75,20 @@ export function menuSlug(b: Branch) {
   return b.menuUrl.split("/menu/")[1];
 }
 
-async function fetchBranch(b: Branch): Promise<MenuCategory[]> {
+/** Respuesta pública de Gourmetify de una sucursal. La carta y los horarios la piden igual: Next.js la guarda una sola vez. */
+export async function fetchPublic(b: Branch): Promise<Record<string, unknown>> {
   const res = await fetch(API_BASE + encodeURIComponent(menuSlug(b)), {
     next: { revalidate: MENU_REVALIDATE_SECONDS },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!res.ok) throw new Error(`Carta de ${b.name}: HTTP ${res.status}`);
-  const data = (await res.json()) as { categories?: unknown; combos?: unknown };
+  if (!res.ok) throw new Error(`Gourmetify, ${b.name}: HTTP ${res.status}`);
+  const data: unknown = await res.json();
+  if (!data || typeof data !== "object") throw new Error(`Gourmetify, ${b.name}: respuesta inválida`);
+  return data as Record<string, unknown>;
+}
+
+async function fetchBranch(b: Branch): Promise<MenuCategory[]> {
+  const data = (await fetchPublic(b)) as { categories?: unknown; combos?: unknown };
   if (!Array.isArray(data.categories)) throw new Error(`Carta de ${b.name}: sin categorías`);
 
   const categories = (data.categories as RawCategory[])
